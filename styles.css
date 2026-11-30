@@ -6361,3 +6361,6 @@ body.menu-open{overflow:hidden}
 /* v307 */
 #content .sp-slot--tba,#content .sp-slot--tba:hover{cursor:default;transform:none;border-color:rgba(244,236,224,.14);background:radial-gradient(120% 140% at 50% 0%,rgba(244,236,224,.06),rgba(244,236,224,.012) 60%),#0A1224}
 #content .sp-slot--tba .sp-slot__title{color:rgba(244,236,224,.82)}
+
+/* v308 */
+#content .footer__x + .footer__x{margin-left:1.1rem}
