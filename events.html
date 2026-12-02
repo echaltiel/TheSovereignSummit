@@ -39,7 +39,7 @@
 <link rel="preconnect" href="https://api.coingecko.com" crossorigin>
 <link rel="preconnect" href="https://api.fiscaldata.treasury.gov" crossorigin>
 <link rel="preconnect" href="https://api.eia.gov" crossorigin>
-<link rel="stylesheet" href="styles.css?v=338">
+<link rel="stylesheet" href="styles.css?v=339">
 <style>#content{padding-top:calc(var(--header-h) + clamp(1rem,2.5vw,2rem))}</style>
 <style id="menu-compact">
 .mobile-menu__link{padding-top:clamp(.4rem,.95vh,1rem) !important;padding-bottom:clamp(.4rem,.95vh,1rem) !important;font-size:clamp(.88rem,2.2vh,1.05rem) !important}
@@ -72,7 +72,7 @@
         <a class="nav__brand" href="/#top" aria-label="The Sovereign Summit">
           <img src="images/nav-bar-header.png?v=2" alt="The Sovereign Summit" fetchpriority="high">
         </a>
-        <a class="nav__pb" href="https://bitgo.com/" target="_blank" rel="noopener"><img src="/images/presented-by-bitgo.svg?v=4" alt="Presented by BitGo" width="169" height="29"></a>
+        <span class="nav__pb"><a class="nav__pb-link" href="https://bitgo.com/" target="_blank" rel="noopener" aria-label="BitGo"></a><img src="/images/presented-by-bitgo.svg?v=4" alt="Presented by BitGo" width="169" height="29"></span>
       </div>
       <div class="nav__sp nav__sp--2" aria-hidden="true"></div>
       <div class="nav__menu">
@@ -160,7 +160,7 @@
             <div class="side-event__date">Thu · Feb 4</div>
             <div class="side-event__time"><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 5PM — 6:30PM</div>
           </div>
-          <a class="side-event__sponsor" href="#" aria-label="Sponsor TBD"><span class="side-event__sponsor-label">Presented by</span> <span class="side-event__sponsor-name">TBD</span></a>
+          <div class="side-event__sponsor"><span class="side-event__sponsor-label">Presented by</span> <span class="side-event__sponsor-name">TBD</span></div>
         </div>
         <div class="side-event__main">
         <h3 class="side-event__title">Bitcoin <em>Fundamentals</em></h3>
@@ -189,7 +189,7 @@
             <div class="side-event__date">Thu · Feb 4</div>
             <div class="side-event__time"><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 7PM — 10PM</div>
           </div>
-          <a class="side-event__sponsor side-event__sponsor--logo" href="https://www.bitgo.com/" target="_blank" rel="noopener" aria-label="Presented by BitGo"><span class="side-event__sponsor-label">Presented by</span> <img class="side-event__sponsor-logo" src="images/sponsors/bitgo.svg" alt="" width="2832" height="961" decoding="async"></a>
+          <div class="side-event__sponsor side-event__sponsor--logo"><span class="side-event__sponsor-label">Presented by</span> <a class="side-event__sponsor-link" href="https://www.bitgo.com/" target="_blank" rel="noopener" aria-label="BitGo"><img class="side-event__sponsor-logo" src="images/sponsors/bitgo.svg" alt="BitGo" width="2832" height="961" decoding="async"></a></div>
         </div>
         <div class="side-event__main">
         <h3 class="side-event__title">Welcome <em>Reception</em></h3>
@@ -218,7 +218,7 @@
             <div class="side-event__date">Fri · Feb 5</div>
             <div class="side-event__time"><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 7PM — 10PM</div>
           </div>
-          <a class="side-event__sponsor" href="#" aria-label="Sponsor TBD"><span class="side-event__sponsor-label">Presented by</span> <span class="side-event__sponsor-name">TBD</span></a>
+          <div class="side-event__sponsor"><span class="side-event__sponsor-label">Presented by</span> <span class="side-event__sponsor-name">TBD</span></div>
         </div>
         <div class="side-event__main">
         <h3 class="side-event__title">Oceanfront <em>Soiree</em></h3>
@@ -247,7 +247,7 @@
             <div class="side-event__date">Sat · Feb 6</div>
             <div class="side-event__time"><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 7PM — 10PM</div>
           </div>
-          <a class="side-event__sponsor" href="#" aria-label="Sponsor TBD"><span class="side-event__sponsor-label">Presented by</span> <span class="side-event__sponsor-name">TBD</span></a>
+          <div class="side-event__sponsor"><span class="side-event__sponsor-label">Presented by</span> <span class="side-event__sponsor-name">TBD</span></div>
         </div>
         <div class="side-event__main">
         <h3 class="side-event__title">Summit <em>After Party</em></h3>
@@ -277,7 +277,7 @@
             <div class="side-event__date">Sun · Feb 7</div>
             <div class="side-event__time"><svg class="ico-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg> 10AM — 1PM</div>
           </div>
-          <a class="side-event__sponsor" href="#" aria-label="Sponsor TBD"><span class="side-event__sponsor-label">Presented by</span> <span class="side-event__sponsor-name">TBD</span></a>
+          <div class="side-event__sponsor"><span class="side-event__sponsor-label">Presented by</span> <span class="side-event__sponsor-name">TBD</span></div>
         </div>
         <div class="side-event__main">
         <h3 class="side-event__title">Farewell <em>Brunch</em></h3>
@@ -308,7 +308,7 @@
   <div class="container">
     <div class="footer__top footer__top--3col" id="subscribe">
       <div class="footer__col footer__news">
-        <div class="footer__brandset"><img class="footer__brand-mark footer__brand-mark--nav" src="images/nav-bar-header.png?v=1" alt="The Sovereign Summit" loading="lazy" decoding="async"><a class="nav__pb footer__pb" href="https://bitgo.com/" target="_blank" rel="noopener"><img src="/images/presented-by-bitgo.svg?v=4" alt="Presented by BitGo" width="169" height="29" loading="lazy" decoding="async"></a></div>
+        <div class="footer__brandset"><img class="footer__brand-mark footer__brand-mark--nav" src="images/nav-bar-header.png?v=1" alt="The Sovereign Summit" loading="lazy" decoding="async"><span class="nav__pb footer__pb"><a class="nav__pb-link" href="https://bitgo.com/" target="_blank" rel="noopener" aria-label="BitGo"></a><img src="/images/presented-by-bitgo.svg?v=4" alt="Presented by BitGo" width="169" height="29" loading="lazy" decoding="async"></span></div>
         <div class="footer__col-label">Newsletter</div>
         <p class="footer__news-copy">Speaker announcements, program updates, and more.<br>Unsubscribe any time you like.</p>
         <form class="news__form">
@@ -530,12 +530,14 @@
       if(spon){ head=document.createElement('div'); head.className='sev-modal__head sev-modal__head--pb'; body.appendChild(head); }
       [when,title,badges].forEach(function(n){ if(n) head.appendChild(n.cloneNode(true)); });
       if(spon){
-        var pb=document.createElement('a');
-        pb.className='sev-modal__pb'; pb.href=spon.href; pb.target='_blank'; pb.rel='noopener';
-        pb.setAttribute('aria-label', spon.getAttribute('aria-label')||'Presented by');
+        // Only the logo links out; the label is plain text.
+        var src=spon.querySelector('a');
+        var pb=document.createElement('div'); pb.className='sev-modal__pb';
         var lab=document.createElement('span'); lab.className='sev-modal__pb-label'; lab.textContent='Presented by';
+        var ln=document.createElement('a'); ln.className='sev-modal__pb-link'; ln.href=src.href; ln.target='_blank'; ln.rel='noopener';
+        ln.setAttribute('aria-label', src.getAttribute('aria-label')||'BitGo');
         var logo=spon.querySelector('img').cloneNode(false); logo.className='sev-modal__pb-logo'; logo.alt='';
-        pb.appendChild(lab); pb.appendChild(logo); head.appendChild(pb);
+        ln.appendChild(logo); pb.appendChild(lab); pb.appendChild(ln); head.appendChild(pb);
       }
       if(det){ var d=det.cloneNode(true); d.hidden=false; body.appendChild(d); }
       modal.classList.add('is-open'); modal.setAttribute('aria-hidden','false');
@@ -546,7 +548,7 @@
     card.setAttribute('role','button');
     card.setAttribute('aria-haspopup','dialog');
     card.addEventListener('click', function(e){
-      if(e.target.closest('.side-event__sponsor')) return;
+      if(e.target.closest('a')) return;
       open();
     });
     card.addEventListener('keydown', function(e){

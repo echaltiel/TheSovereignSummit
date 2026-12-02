@@ -54,7 +54,10 @@ if (window.self !== window.top) { document.documentElement.className += ' is-emb
 .ocx-header__brand img{height:var(--sh);width:auto;max-width:none;display:block}
 .ocx-header__pb{display:block;margin:calc(var(--sh) * -.15) 0 0 calc(var(--sh) * 2.574 - var(--cw) / 2);line-height:0;transition:opacity .2s}
 .ocx-header__pb img{display:block;width:var(--cw);height:auto}
-.ocx-header__pb:hover{opacity:.8}
+.ocx-header__pb{position:relative}
+.ocx-header__pb img{transition:opacity .2s}
+.nav__pb-link{position:absolute;top:0;right:0;bottom:0;left:50%;z-index:1}
+.nav__pb-link:hover+img{opacity:.8}
 .ocx-header__back{display:inline-flex;align-items:center;min-height:44px;padding:.55rem 1.3rem;border:1px solid rgba(244,236,224,.35);border-radius:999px;font-family:var(--fm);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#F4ECE0;text-decoration:none;transition:border-color .2s ease,background .2s ease}
 .ocx-header__back:hover{border-color:#F4ECE0;background:rgba(244,236,224,.06)}
 #content{padding-top:0 !important}
@@ -153,7 +156,7 @@ if (window.self !== window.top) { document.documentElement.className += ' is-emb
       <a class="ocx-header__brand" href="/" aria-label="The Sovereign Summit home">
         <img src="images/nav-bar-header.png?v=2" alt="The Sovereign Summit">
       </a>
-      <a class="ocx-header__pb" href="https://bitgo.com/" target="_blank" rel="noopener"><img src="/images/presented-by-bitgo.svg?v=4" alt="Presented by BitGo" width="169" height="29"></a>
+      <span class="ocx-header__pb"><a class="nav__pb-link" href="https://bitgo.com/" target="_blank" rel="noopener" aria-label="BitGo"></a><img src="/images/presented-by-bitgo.svg?v=4" alt="Presented by BitGo" width="169" height="29"></span>
     </div>
     <a class="ocx-header__back" href="/">Back to Summit &rarr;</a>
   </div>

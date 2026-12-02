@@ -6632,3 +6632,27 @@ body.menu-open{overflow:hidden}
 #content .vip-night__pb{display:flex !important;align-items:center;gap:.85rem !important;margin:0 !important;padding:.95rem 1.15rem 1.05rem !important;border-top:1px solid rgba(212,169,60,.2);font-size:.66rem !important}
 #content .vip-night__pb img{height:1.75rem !important}
 @media (min-width:721px){#content .side-event__sponsor{pointer-events:none}#content .side-event__sponsor>*{pointer-events:auto}}
+
+/* ===== v339: BitGo link covers the logo only, never the "Presented by" label or the space around it ===== */
+/* Header and footer lockup: the right half of the graphic is the BitGo mark; only that half links */
+.nav__pb{position:relative}
+.nav__pb:hover{opacity:1}
+.nav__pb img{transition:opacity .2s}
+.nav__pb-link{position:absolute;top:0;right:0;bottom:0;left:50%;z-index:1}
+.nav__pb-link:hover+img{opacity:.8}
+/* Events card */
+#content .side-event__sponsor-link{display:block;line-height:0;flex:none;transition:opacity .2s}
+#content .side-event__sponsor-link:hover{opacity:.8}
+#content .side-event__sponsor-link .side-event__sponsor-logo{margin:0 !important}
+@media (min-width:721px){#content .side-event__sponsor-link{margin:auto 0 !important}}
+/* Event popup */
+.sev-modal__pb:hover{opacity:1}
+.sev-modal__pb-link{display:block;line-height:0;flex:none;transition:opacity .2s}
+.sev-modal__pb-link:hover{opacity:.8}
+/* VIP card */
+#content .vip-night__pb:hover{opacity:1}
+#content .vip-night__pb-link{display:block;line-height:0;flex:none;transition:opacity .2s}
+#content .vip-night__pb-link:hover{opacity:.8}
+/* Sponsors: the logo link hugs the logo instead of the full-width padded box */
+#content .sp-feature__logo{display:block;width:min(260px,calc((100% - 3rem) * .62));min-width:120px;padding:0;margin:clamp(2rem,5vw,2.75rem) auto clamp(1.1rem,3vw,1.5rem);line-height:0}
+#content .sp-feature__logo img{width:100%;min-width:0}
