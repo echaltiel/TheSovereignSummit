@@ -6371,13 +6371,13 @@ body.menu-open{overflow:hidden}
    4.231 x, top at 0.868 x (the space under the lettering, right of the bolt).
    Laptops: mark 58px tall, credit 245 x 34px. Phones: mark up to 50px, credit
    never below 208px wide, which keeps BitGo's logo at its 84px minimum. */
-/* Homepage header: Summit mark (--sh tall) with the BitGo credit left-aligned to the E in THE (1.2944 x sh).
+/* Homepage header: Summit mark (--sh tall) with the BitGo credit centred under the whole mark, bolt included (centre 2.574 x sh).
    Lettering runs .8426 to 5.074 x sh. Credit is fixed at 169px wide, which keeps the BitGo logo at its 84px minimum. */
 .nav--pb{height:110px}
 .nav--pb .nav__brandset{--sh:80px;--cw:169px;display:flex;flex-direction:column;align-items:flex-start;min-width:0;flex:none}
 .nav--pb .nav__brand{display:block;line-height:0}
 .nav--pb .nav__brand img{height:var(--sh);max-width:none}
-.nav__pb{display:block;margin:calc(var(--sh) * -.15) 0 0 calc(var(--sh) * 1.2944 - .5px);line-height:0;transition:opacity .2s}
+.nav__pb{display:block;margin:calc(var(--sh) * -.15) 0 0 calc(var(--sh) * 2.574 - var(--cw) / 2);line-height:0;transition:opacity .2s}
 .nav__pb img{display:block;width:var(--cw);height:auto}
 .nav__pb:hover{opacity:.8}
 @media (min-width:1281px){.nav--pb .nav__brandset{--sh:clamp(70px,calc(70px + (100vw - 1281px) * .0625),80px)}}
