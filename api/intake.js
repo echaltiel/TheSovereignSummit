@@ -1,6 +1,6 @@
 // Site forms: volunteer, press, sponsor or partner (get-involved and sponsorships), affiliate.
 // 1. Emails the submission to info@ through Brevo (from info@, reply-to the applicant).
-// 2. Sends the applicant a fixed confirmation from info@, with info@ in BCC.
+// 2. Sends the applicant a fixed confirmation from info@.
 // 3. Adds the applicant to the matching Brevo list (never the Newsletter list).
 // Answers 200 only when the email to info@ was accepted, so the page can fall back if not.
 // Env (Vercel): BREVO_API_KEY; optional BREVO_PRESS_LIST_ID, BREVO_VOLUNTEER_LIST_ID,
@@ -98,7 +98,7 @@ export default async function handler(req, res) {
   );
   if (!sent) return res.status(502).json({ error: 'Email not sent' });
 
-  // Confirmation to the applicant, info@ in BCC: best effort.
+  // Confirmation to the applicant: best effort.
   await mailApplicant(key, email, kind.confirmSubject, kind.confirm);
 
   // List copy: best effort, never blocks the answer.
