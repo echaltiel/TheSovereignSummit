@@ -6383,7 +6383,7 @@ body.menu-open{overflow:hidden}
 @media (min-width:1281px){.nav--pb .nav__brandset{--sh:clamp(70px,calc(70px + (100vw - 1281px) * .0625),80px)}}
 @media (max-width:600px){.nav--pb .nav__brandset{--sh:min(57px,14.5vw)}}
 /* Header (v317), all pages: the homepage lockup (undated mark, Presented by BitGo centred under it), plus one
-   coral serif italic line, place then dates, centred over the menu. At 1280 and below, where the menu is
+   line in Jost capitals, coral venue then cream dates, centred over the menu. At 1280 and below, where the menu is
    behind the toggle, the line moves to the top of the open menu, place above dates. */
 .nav__menu{position:relative;align-self:stretch;display:flex;align-items:center}
 .nav__when{position:absolute;left:50%;top:25.5px;transform:translate(-50%,-50%);display:flex;align-items:baseline;margin:0;white-space:nowrap;color:var(--gold);pointer-events:none}
@@ -6394,17 +6394,20 @@ body.menu-open{overflow:hidden}
 @media (min-width:1281px){
   .nav--in{--sh:clamp(70px,calc(70px + (100vw - 1281px) * .0625),80px)}
   .nav--in .nav__menu{top:18.4px}
-  .nav--in .nav__when{top:16.2px}
+  .nav--in .nav__when{top:15.8px}
 }
 .mobile-menu__when{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0 0 1.1rem;color:var(--gold)}
 .mobile-menu__when .when__sep{display:none}
-.when--a{font-family:var(--fd);font-style:italic;font-weight:400;font-size:1.25rem;line-height:1;letter-spacing:.01em}
-.when__sep{margin:0 .5em;opacity:.7}
+.when--a{font-family:'Jost','Futura','Century Gothic',sans-serif;font-style:normal;font-weight:400;font-size:13px;line-height:1;letter-spacing:.28em;text-transform:uppercase}
+/* small round dot at cap mid-height (its box sits on the baseline, then lifts .35em less its radius) */
+.when__sep{flex:none;width:2.6px;height:2.6px;border-radius:50%;background:currentColor;margin:0 1.05em;position:relative;top:-3.25px}
 /* v318: the venue in Jost (Google's open Futura analogue), wide-tracked capitals after the Fontainebleau logo,
-   FONTAINEBLEAU a weight heavier than MIAMI BEACH as on the logo. The dates stay in the serif italic. */
-.when__where{font-family:'Jost','Futura','Century Gothic',sans-serif;font-style:normal;font-weight:400;font-size:12px;line-height:1;letter-spacing:.28em;text-transform:uppercase;margin-right:-.28em}
+   FONTAINEBLEAU a weight heavier than MIAMI BEACH as on the logo. */
+.when__where{margin-right:-.28em}
 .when__fb{font-weight:500}
-.mobile-menu__when .when__where{font-size:13px;margin-right:0}
+/* v319 (picked Dec 2): one typeface, the dates in the menu's cream a weight heavier so they stand out from the coral venue */
+.when__date{color:var(--cream);font-weight:500;margin-right:-.28em}
+.mobile-menu__when .when__where,.mobile-menu__when .when__date{margin-right:0}
 @media (max-width:1280px){.nav__menu{display:none}}
 @media (max-width:600px){.nav--in{height:102px}}
 
