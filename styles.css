@@ -6564,3 +6564,9 @@ body.menu-open{overflow:hidden}
   #content .press-route{padding:1rem 1.1rem}
   #content .press-route__copy{flex:none}
 }
+#content .press-route__go--mail{overflow-wrap:normal;word-break:normal}
+@media (max-width:760px){
+  #content .press-intro__facts,#content .press-intro__note{text-align:left;justify-content:flex-start}
+  #content .press-intro__facts{flex-direction:column;gap:.35rem}
+  #content .press-intro__facts span + span::before{content:none}
+}
