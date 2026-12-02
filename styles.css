@@ -6438,3 +6438,43 @@ body.menu-open{overflow:hidden}
 #content .sp-feature__links a:hover,#content .sp-feature__links a:focus-visible{color:var(--accent)}
 @media (max-width:600px){#content .sp-feature__desc{font-size:.9rem}}
 @media (prefers-reduced-motion:reduce){#content .sp-feature__logo,#content .sp-feature__links a{transition:none}}
+
+/* ===== v324 (Dec 2) spacing audit ===== */
+/* Pages whose last section has its own background: give it the same 40px the other section gaps have, instead of 20px, before the footer starts. */
+#content section.faq:last-of-type,#content section.floor-plan:last-of-type,#content section.venue:last-of-type,#content section.speakers:last-of-type,#content section.partners:last-of-type{padding-bottom:2.5rem !important}
+/* Footer on phones and tablets: the Event and Engage columns start at the page gutter and the page's midline, not floated into the middle. */
+@media (max-width:860px){
+  #content .footer__top--3col{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;justify-content:stretch !important;column-gap:1.5rem;row-gap:2rem}
+  #content .footer__top--3col .footer__news{grid-column:1 / -1}
+}
+/* Speaker cards on phones and tablets: each row fits its own content, so short cards don't carry 60-80px of empty space.
+   (Laptop keeps every row equal; there the difference is small.) The homepage's fixed top row stops copying the scrolling row's height. */
+@media (max-width:1080px){
+  #content .speakers__grid--wrap{grid-auto-rows:auto}
+  #content #speakersGridTop.speakers__grid > .speaker{min-height:0}
+}
+/* Tablet speaker photos: full-width, in the same 262:205 frame as phone and laptop, instead of 64px circles. */
+@media (min-width:521px) and (max-width:1080px){
+  #content .speakers__grid:not(.speakers__grid--md) .speaker__portrait{width:100%;height:auto;aspect-ratio:262/205;border-radius:14px;margin-bottom:.6rem;align-self:stretch}
+  #content .speakers__grid:not(.speakers__grid--md) .speaker__photo{border-radius:14px;object-position:center 28%}
+  #content .speakers__grid:not(.speakers__grid--md) .speaker__placeholder{background-size:cover;background-position:center;background-repeat:no-repeat}
+}
+/* Hotel room block on tablets: the rate and the button were squeezed side by side next to the orange panel and touched the divider.
+   Stack the orange panel above, so the rate and button each get half the full width. */
+@media (min-width:721px) and (max-width:1080px){
+  #content .vn2-block{grid-template-columns:1fr}
+  #content .vn2-block__left{padding:1.6rem 1.5rem}
+  #content .vn2-block__right{gap:2rem}
+}
+/* Hotel room block on phones: the fee note sat 3px over the rule; now 12px above it, the same as the rule to the button. */
+@media (max-width:720px){
+  #content .venue .vn2-block__rate .vn2-block__fine{margin:.5rem auto .75rem}
+}
+/* Mission on phones: the same 20px side margin as every other page (was 16px), and the divider between Truth and Innovation,
+   which an older three-column rule for the 4th principle was removing. */
+@media (max-width:620px){
+  #content .mission .container{padding-inline:1.25rem}
+  #content .mission .msx-prin:nth-child(even){border-left:1px solid var(--msx-rule)}
+}
+/* Events, laptop: the date column was 138px but "5PM — 6:30PM" needs about 146, which pushed that card's title 8px right of the others. */
+@media (min-width:721px){#content .side-event__when{min-width:152px}}

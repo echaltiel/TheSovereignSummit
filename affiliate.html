@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=323">
+<link rel="stylesheet" href="styles.css?v=324">
 
 <style>
 /* ================================================================
@@ -148,7 +148,7 @@ body{overflow-x:clip}
 #content .af-table .af-sales{width:22%;font-family:var(--fb);font-size:clamp(1.5rem,2.2vw,2rem);font-weight:900;line-height:1;letter-spacing:-.04em;white-space:nowrap;color:var(--sp-cream)}
 #content .af-table .af-comm{width:18%;font-family:var(--fm);font-size:1rem;font-weight:700;white-space:nowrap;color:rgba(244,236,224,.82)}
 #content .af-reward{display:flex;flex-wrap:wrap;gap:.45rem .5rem;padding:0;list-style:none}
-#content .af-reward li{display:inline-flex;align-items:center;padding:.42rem .72rem;border:1px solid var(--sp-rule-strong);border-radius:999px;background:rgba(255,255,255,.035);font-size:.9rem;font-weight:600;line-height:1.3;color:var(--sp-cream)}
+#content .af-reward li{display:inline-flex;align-items:center;text-wrap:balance;padding:.42rem .72rem;border:1px solid var(--sp-rule-strong);border-radius:999px;background:rgba(255,255,255,.035);font-size:.9rem;font-weight:600;line-height:1.3;color:var(--sp-cream)}
 #content .af-reward li.is-vip{border-color:rgba(232,196,106,.42);background:var(--sp-gold-dim);color:var(--sp-gold)}
 #content .af-reward small{margin-left:.4rem;font-size:.78rem;font-weight:500;color:var(--sp-muted)}
 #content .af-foot{margin-top:1.05rem;font-size:.82rem;line-height:1.55;color:var(--sp-faint)}
@@ -167,7 +167,7 @@ body{overflow-x:clip}
 #content .af-example__item strong{display:block;font-family:var(--fb);font-size:clamp(1.5rem,2.3vw,2.05rem);font-weight:900;line-height:1;letter-spacing:-.04em;color:var(--sp-cream)}
 #content .af-example__item span{display:block;margin-top:.5rem;font-size:.86rem;line-height:1.42;color:var(--sp-muted)}
 #content .af-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}
-#content .af-note h3{font-family:var(--fm);font-size:.74rem;font-weight:700;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:var(--sp-cream)}
+#content .af-note h3{margin-top:0;font-family:var(--fm);font-size:.74rem;font-weight:700;line-height:1.4;letter-spacing:.12em;text-transform:uppercase;color:var(--sp-cream)}
 #content .af-note p{margin-top:.55rem;font-size:.95rem;line-height:1.58;color:var(--sp-muted)}
 
 /* Payouts and deadlines */
@@ -179,6 +179,11 @@ body{overflow-x:clip}
 #content .af-date p{margin-top:.6rem;font-size:.88rem;line-height:1.5;color:var(--sp-muted)}
 #content .af-terms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1rem}
 #content .af-terms .af-card--warn{border-color:rgba(255,105,65,.45)}
+/* Dec 2: cards side by side share their heading row, so a two-line heading doesn't push its text below its neighbours' */
+@supports (grid-template-rows:subgrid){
+  @media(min-width:861px){#content .af-notes{grid-template-rows:auto auto}#content .af-notes .af-note{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:.55rem;align-content:start}#content .af-notes .af-note p{margin-top:0}}
+  @media(min-width:1161px){#content .af-terms{grid-template-rows:auto auto}#content .af-terms .af-note{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:.55rem;align-content:start}#content .af-terms .af-note p{margin-top:0}}
+}
 
 /* Request form */
 #content .sp-inquiry{scroll-margin-top:var(--header-h,80px)}
