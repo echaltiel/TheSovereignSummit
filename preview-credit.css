@@ -1,0 +1,21 @@
+/* Preview only: Presented by credit, stacked and centred in the card's right column; popup to match. */
+@media (min-width:721px){
+  #content .side-event__sponsor{position:absolute !important;top:0 !important;right:0 !important;bottom:2.6rem !important;left:auto !important;width:150px !important;
+    display:flex !important;flex-direction:column !important;align-items:center !important;justify-content:flex-start !important;gap:0 !important;
+    padding:1rem 0 0 !important;margin:0 !important;border:0 !important;background:none !important;font-size:.6rem !important;letter-spacing:.2em !important;text-align:center;color:rgba(244,236,224,.75) !important}
+  #content .side-event__sponsor:hover{background:none !important}
+  #content .side-event__sponsor-label{display:block;line-height:1;white-space:nowrap}
+  #content .side-event__sponsor-logo,#content .side-event__sponsor-name{margin:auto 0 !important}
+  #content .side-event__sponsor-logo{height:1.3rem !important;width:auto}
+  #content .side-event__sponsor-name{font-size:.78rem;letter-spacing:.2em;color:rgba(244,236,224,.55)}
+  #content .side-event__view{right:0 !important;width:150px;justify-content:center;bottom:1rem !important}
+}
+/* Popup: same stacked, centred block beside the title; no divider */
+.sev-modal__pb{align-items:center !important;gap:.75rem !important;padding:0 .25rem 0 1rem !important;border-left:0 !important;min-width:9.5rem}
+.sev-modal__pb-logo{height:1.45rem !important}
+@media (max-width:479px){
+  .sev-modal__pb{min-width:0;padding:0 !important;gap:.6rem !important;align-items:center !important}
+  .sev-modal__pb-logo{height:1.05rem !important}
+}
+/* Popup venue: name over address at every width */
+.sev-modal .side-event__venue{flex-direction:column !important;align-items:flex-start !important;gap:.3rem !important}
