@@ -501,7 +501,7 @@
   .h8__faces{margin-top:auto;position:relative;top:calc(-1 * min(var(--fup,0px),var(--fon)))}
 }
 @media (max-width:600px),(max-width:699.98px) and (min-height:575px){
-  .h8__in{--fon:var(--f8-fon,0px)}
+  .h8__in{--fon:var(--f8-fon,0px);--fup:5px} /* phone: the row's 6px tap padding outweighs the subhead's line box; lift it so its two gaps match */
 }
 
 /* ---- Short and wide: over 600px wide, 574px tall or less ----
