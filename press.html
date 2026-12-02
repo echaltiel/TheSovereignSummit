@@ -206,7 +206,7 @@
     </form>
   </div>
 </section>
-<script src="js/intake.js?v=4" defer></script>
+<script src="js/intake.js?v=5" defer></script>
 <footer class="footer">
   <div class="container">
     <div class="footer__top footer__top--3col" id="subscribe">
@@ -343,15 +343,10 @@
 (function(){
   var DONE='tss_news_done', SNOOZE='tss_news_session';
   function sendEmail(email){
-    // Copy to info@ through FormSubmit, in the background; never blocks the signup.
-    try{ fetch('https://formsubmit.co/ajax/info@thesovereignsummit.com',{method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({_subject:'New newsletter signup - thesovereignsummit.com',_captcha:'false',email:email,page:location.pathname})
-    }).catch(function(){}); }catch(err){}
     return fetch('/api/subscribe',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({email:email})
+      body:JSON.stringify({email:email,page:location.pathname})
     }).then(function(r){ if(!r.ok) throw new Error('subscribe'); });
   }
   document.querySelectorAll('.news__form').forEach(function(f){

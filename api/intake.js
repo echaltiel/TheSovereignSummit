@@ -1,36 +1,30 @@
-// Press pass and volunteer applications: adds the applicant to a Brevo list.
-// The form still posts to email as before; this is a parallel copy for Brevo.
-// Env (Vercel): BREVO_API_KEY (already used by /api/subscribe),
-// BREVO_PRESS_LIST_ID, BREVO_VOLUNTEER_LIST_ID.
+// Press pass and volunteer applications.
+// 1. Emails the application to info@ through Brevo (from info@, reply-to the applicant).
+// 2. Adds the applicant to the Volunteer or Press list in Brevo (never the Newsletter list).
+// Answers 200 only when the email to info@ was accepted, so the page can fall back if not.
+// Env (Vercel): BREVO_API_KEY; optional BREVO_PRESS_LIST_ID, BREVO_VOLUNTEER_LIST_ID.
+import { clean, mailInfo, addContact, validEmail } from './_brevo.js';
+
 const KINDS = {
-  press: {
-    listEnv: 'BREVO_PRESS_LIST_ID',
-    fields: {
-      outlet: 'OUTLET', role: 'PRESS_ROLE', website: 'WEBSITE', x_handle: 'X_HANDLE',
-      coverage_plans: 'COVERAGE_PLANS', recent_work: 'RECENT_WORK'
-    }
-  },
   volunteer: {
-    listEnv: 'BREVO_VOLUNTEER_LIST_ID',
-    fields: {
-      phone: 'VOL_PHONE', city: 'VOL_CITY', days: 'VOL_DAYS', areas: 'VOL_AREAS',
-      profile: 'VOL_PROFILE', experience: 'VOL_EXPERIENCE', notes: 'VOL_NOTES'
-    }
+    listEnv: 'BREVO_VOLUNTEER_LIST_ID', listId: 12,
+    subject: 'New volunteer application',
+    fields: [
+      ['phone', 'Phone', 'VOL_PHONE'], ['city', 'City', 'VOL_CITY'], ['days', 'Days', 'VOL_DAYS'],
+      ['areas', 'Where they would like to help', 'VOL_AREAS'], ['profile', 'LinkedIn or X', 'VOL_PROFILE'],
+      ['experience', 'Relevant experience', 'VOL_EXPERIENCE'], ['notes', 'Anything else', 'VOL_NOTES']
+    ]
+  },
+  press: {
+    listEnv: 'BREVO_PRESS_LIST_ID', listId: 13,
+    subject: 'New press pass application',
+    fields: [
+      ['outlet', 'Outlet / publication', 'OUTLET'], ['role', 'Role', 'PRESS_ROLE'], ['website', 'Website or channel', 'WEBSITE'],
+      ['x_handle', 'X handle', 'X_HANDLE'], ['coverage_plans', 'Plans to cover', 'COVERAGE_PLANS'],
+      ['recent_work', 'Recent pieces', 'RECENT_WORK']
+    ]
   }
 };
-
-function clean(v) {
-  if (Array.isArray(v)) v = v.join(', ');
-  return (v == null ? '' : String(v)).trim().slice(0, 1000);
-}
-
-async function addContact(key, payload) {
-  return fetch('https://api.brevo.com/v3/contacts', {
-    method: 'POST',
-    headers: { 'api-key': key, 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify(payload)
-  });
-}
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
@@ -39,26 +33,34 @@ export default async function handler(req, res) {
   if (!kind) return res.status(422).json({ error: 'Unknown form' });
   if (clean(body._honey)) return res.status(200).json({ ok: true });
 
-  const email = clean(body.email).toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(422).json({ error: 'Invalid email' });
+  const email = clean(body.email, 200).toLowerCase();
+  if (!validEmail(email)) return res.status(422).json({ error: 'Invalid email' });
+  const fullName = clean(body.name, 200);
 
   const key = process.env.BREVO_API_KEY;
-  const listId = parseInt(process.env[kind.listEnv] || '', 10);
-  if (!key || !listId) return res.status(503).json({ error: 'Not configured' });
+  if (!key) return res.status(503).json({ error: 'Not configured' });
 
-  const name = clean(body.name).split(/\s+/);
-  const base = { FIRSTNAME: name.shift() || '', LASTNAME: name.join(' ') };
+  const rows = [['Name', fullName], ['Email', email]].concat(kind.fields.map(function (f) { return [f[1], clean(body[f[0]])]; }));
+  const sent = await mailInfo(
+    key,
+    kind.subject + ' - ' + (fullName || email).replace(/[\r\n]+/g, ' ').slice(0, 120),
+    'Submitted on thesovereignsummit.com/' + body.kind + '. Reply to this email to answer the applicant.',
+    rows,
+    { email: email, name: fullName || email }
+  );
+  if (!sent) return res.status(502).json({ error: 'Email not sent' });
+
+  // List copy: best effort, never blocks the answer.
+  const listId = parseInt(process.env[kind.listEnv] || '', 10) || kind.listId;
+  const parts = fullName.split(/\s+/);
+  const base = { FIRSTNAME: parts.shift() || '', LASTNAME: parts.join(' ') };
   const extra = { SOURCE: 'thesovereignsummit.com/' + body.kind };
-  Object.keys(kind.fields).forEach(function (f) {
-    const v = clean(body[f]);
-    if (v) extra[kind.fields[f]] = v;
-  });
+  kind.fields.forEach(function (f) { const v = clean(body[f[0]], 1000); if (v) extra[f[2]] = v; });
+  try {
+    let r = await addContact(key, { email: email, listIds: [listId], updateEnabled: true, attributes: Object.assign({}, base, extra) });
+    // A custom attribute missing in Brevo: still add the contact with name only.
+    if (r.status === 400) await addContact(key, { email: email, listIds: [listId], updateEnabled: true, attributes: base });
+  } catch (err) {}
 
-  let r = await addContact(key, { email: email, listIds: [listId], updateEnabled: true, attributes: Object.assign({}, base, extra) });
-  // If a custom attribute is missing in Brevo, still add the contact to the list with name only.
-  if (r.status === 400) {
-    r = await addContact(key, { email: email, listIds: [listId], updateEnabled: true, attributes: base });
-  }
-  if (r.ok) return res.status(200).json({ ok: true });
-  return res.status(502).json({ error: 'Upstream error' });
+  return res.status(200).json({ ok: true });
 }

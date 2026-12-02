@@ -1,8 +1,8 @@
 // Press pass and volunteer applications.
 // 1. Checks the fields and says plainly what is missing, next to each field.
-// 2. Sends a copy to /api/intake (Brevo) in the background. It never waits on Brevo.
-// 3. Sends the form to email through FormSubmit's AJAX endpoint, with a 45 second limit,
-//    and shows the thank-you or a clear error in place. The page never navigates away.
+// 2. Sends it to /api/intake, which emails info@ through Brevo and adds the applicant to
+//    the Volunteer or Press list. If that fails, it falls back to FormSubmit.
+// 3. Shows the thank-you or a clear error in place. The page never navigates away.
 // Add ?check=1 to the page address to run the whole flow without sending anything.
 (function () {
   var form = document.querySelector('form[data-intake]');
@@ -103,24 +103,8 @@
       }
     });
 
-    // Brevo copy: fire and forget. keepalive lets it finish after the page moves on.
-    if (!check) {
-      try {
-        fetch('/api/intake', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(data), keepalive: true
-        }).catch(function () {});
-      } catch (err) {}
-    }
-
-    // Email: send in the background and wait for FormSubmit's answer, at most 45 seconds.
-    // The page never navigates, so it always ends in the thank-you or a clear message.
-    var mail = {};
-    Object.keys(data).forEach(function (k) {
-      if (k === 'kind' || k === '_next') return;
-      mail[k] = Array.isArray(data[k]) ? data[k].join(', ') : data[k];
-    });
-    mail._captcha = 'false';
+    // FormSubmit can take a minute to answer. After a few seconds, say so on the button.
+    var slowNote = setTimeout(function () { if (btn) btn.textContent = 'Sending\u2026 this can take a minute'; }, 6000);
 
     function done(slow) {
       clearTimeout(slowNote);
@@ -141,28 +125,55 @@
       note.hidden = false;
     }
 
-    // FormSubmit can take a minute to answer. After a few seconds, say so on the button.
-    var slowNote = setTimeout(function () { if (btn) btn.textContent = 'Sending\u2026 this can take a minute'; }, 6000);
+    if (check) {
+      var slowCheck = params.get('slow') === '1';
+      setTimeout(function () { done(slowCheck); }, slowCheck ? 7000 : 600);
+      return;
+    }
 
-    if (check) { setTimeout(function () { done(params.get('slow') === '1'); }, params.get('slow') === '1' ? 7000 : 600); return; }
-
-    // No answer after 45 seconds: the send is usually still going through, so thank them
-    // and say what to do if they hear nothing. A real network error still shows the error.
-    var timer = setTimeout(function () { timer = null; done(true); }, 45000);
-    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+    // 1. Our own function: emails info@ through Brevo and adds the applicant to the right list.
+    //    It answers in a second or two; 15 seconds is the limit.
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var apiTimer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 15000);
+    fetch('/api/intake', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(mail)
+      body: JSON.stringify(data),
+      signal: ctrl ? ctrl.signal : undefined
     }).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (j) {
-        if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
-      });
-    }).then(function () {
-      if (timer === null) return;
-      clearTimeout(timer); done();
+      clearTimeout(apiTimer);
+      if (!r.ok) throw new Error(r.status);
+      done();
     }).catch(function () {
-      if (timer === null) return;
-      clearTimeout(timer); timer = null; failed();
+      clearTimeout(apiTimer);
+      viaFormSubmit();
     });
+
+    // 2. Backup only if that failed: FormSubmit, which can take a minute. After 45 seconds with
+    //    no answer, thank them and say what to do if they hear nothing. A real error shows the error.
+    function viaFormSubmit() {
+      var mail = {};
+      Object.keys(data).forEach(function (k) {
+        if (k === 'kind' || k === '_next') return;
+        mail[k] = Array.isArray(data[k]) ? data[k].join(', ') : data[k];
+      });
+      mail._captcha = 'false';
+      var timer = setTimeout(function () { timer = null; done(true); }, 45000);
+      fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(mail)
+      }).then(function (r) {
+        return r.json().catch(function () { return {}; }).then(function (j) {
+          if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+        });
+      }).then(function () {
+        if (timer === null) return;
+        clearTimeout(timer); done();
+      }).catch(function () {
+        if (timer === null) return;
+        clearTimeout(timer); timer = null; failed();
+      });
+    }
   });
 })();
