@@ -4,7 +4,7 @@
 // 3. Adds the applicant to the matching Brevo list (never the Newsletter list).
 // Answers 200 only when the email to info@ was accepted, so the page can fall back if not.
 // Env (Vercel): BREVO_API_KEY; optional BREVO_PRESS_LIST_ID, BREVO_VOLUNTEER_LIST_ID,
-// BREVO_SPONSOR_LIST_ID, BREVO_AFFILIATE_LIST_ID (affiliate has no list until one is set).
+// BREVO_SPONSOR_LIST_ID, BREVO_AFFILIATE_LIST_ID.
 import { clean, mailInfo, mailApplicant, addContact, validEmail } from './_brevo.js';
 
 const KINDS = {
@@ -58,7 +58,7 @@ const KINDS = {
     ]
   },
   affiliate: {
-    listEnv: 'BREVO_AFFILIATE_LIST_ID', listId: null,
+    listEnv: 'BREVO_AFFILIATE_LIST_ID', listId: 15,
     subject: 'New affiliate request',
     confirmSubject: 'Your affiliate request, The Sovereign Summit',
     confirm: [
