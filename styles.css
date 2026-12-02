@@ -6656,3 +6656,7 @@ body.menu-open{overflow:hidden}
 /* Sponsors: the logo link hugs the logo instead of the full-width padded box */
 #content .sp-feature__logo{display:block;width:min(260px,calc((100% - 3rem) * .62));min-width:120px;padding:0;margin:clamp(2rem,5vw,2.75rem) auto clamp(1.1rem,3vw,1.5rem);line-height:0}
 #content .sp-feature__logo img{width:100%;min-width:0}
+
+/* ===== v340: place-and-dates line a step bolder ("maybe just a little bolder"), header and phone menu ===== */
+.when--a{font-weight:500}
+.when__fb,.when__date{font-weight:600}
