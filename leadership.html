@@ -39,7 +39,7 @@
 <link rel="preconnect" href="https://api.coingecko.com" crossorigin>
 <link rel="preconnect" href="https://api.fiscaldata.treasury.gov" crossorigin>
 <link rel="preconnect" href="https://api.eia.gov" crossorigin>
-<link rel="stylesheet" href="styles.css?v=335">
+<link rel="stylesheet" href="styles.css?v=336">
 <style>#content{padding-top:calc(var(--header-h) + clamp(1rem,2.5vw,2rem))}</style>
 <style id="menu-compact">
 .mobile-menu__link{padding-top:clamp(.4rem,.95vh,1rem) !important;padding-bottom:clamp(.4rem,.95vh,1rem) !important;font-size:clamp(.88rem,2.2vh,1.05rem) !important}
@@ -362,7 +362,7 @@
   if(!pop) return;
   var form=document.getElementById('newsPopForm');
   var closeBtn=document.getElementById('newsPopClose');
-  function open(){ pop.classList.add('is-open'); pop.setAttribute('aria-hidden','false'); }
+  function open(){ var a=document.activeElement; if(document.querySelector('form[data-intake]')||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return; pop.classList.add('is-open'); pop.setAttribute('aria-hidden','false'); }
   function close(){
     pop.classList.remove('is-open'); pop.setAttribute('aria-hidden','true');
     try{ sessionStorage.setItem(SNOOZE,'1'); }catch(e){}

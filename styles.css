@@ -6586,3 +6586,20 @@ body.menu-open{overflow:hidden}
 #content .inq-form__submit:disabled{opacity:.75;cursor:progress}
 #content .inq-form.is-sent > :not(.inq-form__thanks){display:none !important}
 #content .inq-form.is-sent .inq-form__thanks{padding:1.4rem 1.5rem;border:1px solid rgba(232,196,106,.45);border-radius:12px;background:rgba(232,196,106,.06)}
+/* v335: Presented by lockup in the sponsored event popup (Welcome Reception) */
+.sev-modal__head{flex:none}
+.sev-modal__head--pb{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1.5rem;align-items:center}
+.sev-modal__head--pb>.side-event__when{grid-column:1/-1;grid-row:1}
+.sev-modal__head--pb>.side-event__title{grid-column:1;grid-row:2}
+.sev-modal__head--pb>.side-event__badges{grid-column:1;grid-row:3}
+.sev-modal__pb{grid-column:2;grid-row:2/4;align-self:center;display:flex;flex-direction:column;align-items:flex-start;gap:.55rem;padding:.3rem 0 .3rem 1.35rem;border-left:1px solid rgba(244,236,224,.16);font-family:var(--fm);font-size:.58rem;font-weight:700;letter-spacing:.18em;line-height:1;text-transform:uppercase;white-space:nowrap;color:rgba(244,236,224,.62);text-decoration:none;transition:opacity .2s}
+.sev-modal__pb:hover{opacity:.8}
+.sev-modal__pb-logo{display:block;width:auto;height:1.4rem}
+@media (max-width:479px){
+  .sev-modal__head--pb{grid-template-columns:minmax(0,1fr)}
+  .sev-modal__pb{grid-column:1;grid-row:4;justify-self:start;flex-direction:row;align-items:center;gap:.6rem;padding:0;border:0;margin:.45rem 0 .1rem}
+  .sev-modal__pb-logo{height:1.05rem}
+}
+/* Venue line in every event popup: keep the venue name on one line, stack it over the address on phones */
+.sev-modal .side-event__venue-name{white-space:nowrap}
+@media (max-width:720px){.sev-modal .side-event__venue{flex-direction:column;align-items:flex-start;gap:.3rem}}

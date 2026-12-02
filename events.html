@@ -39,7 +39,7 @@
 <link rel="preconnect" href="https://api.coingecko.com" crossorigin>
 <link rel="preconnect" href="https://api.fiscaldata.treasury.gov" crossorigin>
 <link rel="preconnect" href="https://api.eia.gov" crossorigin>
-<link rel="stylesheet" href="styles.css?v=335">
+<link rel="stylesheet" href="styles.css?v=336">
 <style>#content{padding-top:calc(var(--header-h) + clamp(1rem,2.5vw,2rem))}</style>
 <style id="menu-compact">
 .mobile-menu__link{padding-top:clamp(.4rem,.95vh,1rem) !important;padding-bottom:clamp(.4rem,.95vh,1rem) !important;font-size:clamp(.88rem,2.2vh,1.05rem) !important}
@@ -458,7 +458,7 @@
   if(!pop) return;
   var form=document.getElementById('newsPopForm');
   var closeBtn=document.getElementById('newsPopClose');
-  function open(){ pop.classList.add('is-open'); pop.setAttribute('aria-hidden','false'); }
+  function open(){ var a=document.activeElement; if(document.querySelector('form[data-intake]')||(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return; pop.classList.add('is-open'); pop.setAttribute('aria-hidden','false'); }
   function close(){
     pop.classList.remove('is-open'); pop.setAttribute('aria-hidden','true');
     try{ sessionStorage.setItem(SNOOZE,'1'); }catch(e){}
@@ -524,7 +524,19 @@
       var title=card.querySelector('.side-event__title');
       var badges=card.querySelector('.side-event__badges');
       var det=card.querySelector('.side-event__details');
-      [when,title,badges].forEach(function(n){ if(n) body.appendChild(n.cloneNode(true)); });
+      // Sponsored event: header gets a Presented by lockup in the space beside the title.
+      var spon=card.querySelector('.side-event__sponsor--logo');
+      var head=body;
+      if(spon){ head=document.createElement('div'); head.className='sev-modal__head sev-modal__head--pb'; body.appendChild(head); }
+      [when,title,badges].forEach(function(n){ if(n) head.appendChild(n.cloneNode(true)); });
+      if(spon){
+        var pb=document.createElement('a');
+        pb.className='sev-modal__pb'; pb.href=spon.href; pb.target='_blank'; pb.rel='noopener';
+        pb.setAttribute('aria-label', spon.getAttribute('aria-label')||'Presented by');
+        var lab=document.createElement('span'); lab.className='sev-modal__pb-label'; lab.textContent='Presented by';
+        var logo=spon.querySelector('img').cloneNode(false); logo.className='sev-modal__pb-logo'; logo.alt='';
+        pb.appendChild(lab); pb.appendChild(logo); head.appendChild(pb);
+      }
       if(det){ var d=det.cloneNode(true); d.hidden=false; body.appendChild(d); }
       modal.classList.add('is-open'); modal.setAttribute('aria-hidden','false');
       document.body.classList.add('menu-open');
