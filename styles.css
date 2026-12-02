@@ -6518,3 +6518,14 @@ body.menu-open{overflow:hidden}
 #content .vn2-stats--row .vn2-stat__label{min-height:2.8em}
 /* Hotel on phones: the Fontainebleau logo card runs the full width of the grid above it, not 13px narrower. */
 @media (max-width:720px){#content .vn2-brand .venue__brand-card{max-width:none}}
+/* v325b: a CTA that spans columns keeps the row height of the logo cards instead of growing with its width */
+@media (min-width:1081px){
+  #content #partnersGrid > .partner--cta:nth-child(4n+3) .partner__portrait{aspect-ratio:4.27/1 !important}
+  #content #partnersGrid > .partner--cta:nth-child(4n+2) .partner__portrait{aspect-ratio:6.44/1 !important}
+  #content #partnersGrid > .partner--cta:is(:nth-child(4n+2),:nth-child(4n+3)) .partner__portrait{display:flex !important;align-items:center;justify-content:center}
+  #content #partnersGrid > .partner--cta:is(:nth-child(4n+2),:nth-child(4n+3)) .partner__photo{width:auto !important;max-width:92%;height:70% !important;object-fit:contain;padding:0 !important}
+}
+@media (min-width:521px) and (max-width:1080px){
+  #content #partnersGrid > .partner--cta:nth-child(odd) .partner__portrait{aspect-ratio:4.27/1 !important;display:flex !important;align-items:center;justify-content:center}
+  #content #partnersGrid > .partner--cta:nth-child(odd) .partner__photo{width:auto !important;max-width:92%;height:70% !important;object-fit:contain;padding:0 !important}
+}
