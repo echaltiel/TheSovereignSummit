@@ -172,7 +172,8 @@
       </div>
       <p class="inq-explainer__press">Covering the Summit as media? Head to our <a href="/press">press pass application</a> instead. Want to help on site? <a href="/volunteer">Apply to volunteer</a>.</p>
     </div>
-    <form class="inq-form" action="https://formsubmit.co/info@thesovereignsummit.com" method="POST">
+    <form class="inq-form" data-intake="sponsor" action="https://formsubmit.co/info@thesovereignsummit.com" method="POST">
+        <input type="hidden" name="source" value="Get involved page">
       <input type="hidden" name="_subject" value="New sponsor/partner inquiry - thesovereignsummit.com">
       <input type="hidden" name="_next" value="https://thesovereignsummit.com/get-involved?sent=1">
       <input type="text" name="_honey" style="display:none">
@@ -393,5 +394,6 @@ if (new URLSearchParams(location.search).get('sent') === '1') {
   window.addEventListener('load', function(){ setTimeout(open, 7000); });
 })();
 </script>
+<script src="js/intake.js?v=6" defer></script>
 </body>
 </html>

@@ -1,9 +1,10 @@
-// Press pass and volunteer applications.
-// 1. Emails the application to info@ through Brevo (from info@, reply-to the applicant).
+// Site forms: volunteer, press, sponsor or partner (get-involved and sponsorships), affiliate.
+// 1. Emails the submission to info@ through Brevo (from info@, reply-to the applicant).
 // 2. Sends the applicant a fixed confirmation from info@, with info@ in BCC.
-// 3. Adds the applicant to the Volunteer or Press list in Brevo (never the Newsletter list).
+// 3. Adds the applicant to the matching Brevo list (never the Newsletter list).
 // Answers 200 only when the email to info@ was accepted, so the page can fall back if not.
-// Env (Vercel): BREVO_API_KEY; optional BREVO_PRESS_LIST_ID, BREVO_VOLUNTEER_LIST_ID.
+// Env (Vercel): BREVO_API_KEY; optional BREVO_PRESS_LIST_ID, BREVO_VOLUNTEER_LIST_ID,
+// BREVO_SPONSOR_LIST_ID, BREVO_AFFILIATE_LIST_ID (affiliate has no list until one is set).
 import { clean, mailInfo, mailApplicant, addContact, validEmail } from './_brevo.js';
 
 const KINDS = {
@@ -38,6 +39,38 @@ const KINDS = {
       ['x_handle', 'X handle', 'X_HANDLE'], ['coverage_plans', 'Plans to cover', 'COVERAGE_PLANS'],
       ['recent_work', 'Recent pieces', 'RECENT_WORK']
     ]
+  },
+  sponsor: {
+    listEnv: 'BREVO_SPONSOR_LIST_ID', listId: 14,
+    subject: 'New sponsor or partner inquiry',
+    where: function (b) { return /sponsorships/i.test(clean(b.source)) ? '/sponsorships' : '/get-involved'; },
+    confirmSubject: 'Your inquiry, The Sovereign Summit',
+    confirm: [
+      'Hello,',
+      'Thank you for your interest in The Sovereign Summit, February 4 to 7, 2027, at the Fontainebleau Miami Beach.',
+      'We have received your inquiry, and a member of our team will follow up by email.',
+      'If you have a question in the meantime, reply to this email.'
+    ],
+    fields: [
+      ['company', 'Company', 'COMPANY'], ['interest', 'Interested in', 'INTEREST'],
+      ['selected_items', 'Selected opportunities', 'SELECTED_ITEMS'], ['message', 'Message', 'MESSAGE'],
+      ['source', 'Form', null]
+    ]
+  },
+  affiliate: {
+    listEnv: 'BREVO_AFFILIATE_LIST_ID', listId: null,
+    subject: 'New affiliate request',
+    confirmSubject: 'Your affiliate request, The Sovereign Summit',
+    confirm: [
+      'Hello,',
+      'Thank you for your interest in the affiliate program for The Sovereign Summit, February 4 to 7, 2027, at the Fontainebleau Miami Beach.',
+      'We have received your request. Each request is reviewed individually, and we will follow up by email.',
+      'If you have a question in the meantime, reply to this email.'
+    ],
+    fields: [
+      ['community', 'Company or community', 'COMMUNITY'], ['channels', 'Where they will share', 'CHANNELS'],
+      ['message', 'Message', 'MESSAGE']
+    ]
   }
 };
 
@@ -59,7 +92,7 @@ export default async function handler(req, res) {
   const sent = await mailInfo(
     key,
     kind.subject + ' - ' + (fullName || email).replace(/[\r\n]+/g, ' ').slice(0, 120),
-    'Submitted on thesovereignsummit.com/' + body.kind + '. Reply to this email to answer the applicant.',
+    'Submitted on thesovereignsummit.com' + (kind.where ? kind.where(body) : '/' + body.kind) + '. Reply to this email to answer the applicant.',
     rows,
     { email: email, name: fullName || email }
   );
@@ -70,10 +103,11 @@ export default async function handler(req, res) {
 
   // List copy: best effort, never blocks the answer.
   const listId = parseInt(process.env[kind.listEnv] || '', 10) || kind.listId;
+  if (!listId) return res.status(200).json({ ok: true });
   const parts = fullName.split(/\s+/);
   const base = { FIRSTNAME: parts.shift() || '', LASTNAME: parts.join(' ') };
-  const extra = { SOURCE: 'thesovereignsummit.com/' + body.kind };
-  kind.fields.forEach(function (f) { const v = clean(body[f[0]], 1000); if (v) extra[f[2]] = v; });
+  const extra = { SOURCE: 'thesovereignsummit.com' + (kind.where ? kind.where(body) : '/' + body.kind) };
+  kind.fields.forEach(function (f) { const v = clean(body[f[0]], 1000); if (v && f[2]) extra[f[2]] = v; });
   try {
     let r = await addContact(key, { email: email, listIds: [listId], updateEnabled: true, attributes: Object.assign({}, base, extra) });
     // A custom attribute missing in Brevo: still add the contact with name only.

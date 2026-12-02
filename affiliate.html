@@ -124,6 +124,11 @@ body{overflow-x:clip}
 #content .sp-form__foot{display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:.1rem}
 #content .sp-form__note{max-width:37ch;font-size:.78rem;line-height:1.5;color:var(--sp-faint)}
 #content .sp-form__thanks{margin-top:1rem;padding:.9rem 1rem;border:1px solid rgba(255,105,65,.4);border-radius:12px;background:rgba(255,105,65,.08);font-size:.92rem;line-height:1.45;color:var(--sp-cream)}
+#content .sp-field.is-invalid input,#content .sp-field.is-invalid select,#content .sp-field.is-invalid textarea{border-color:#FF8A6B}
+#content .sp-field .inq-form__err{font-size:.85rem}
+#content .sp-form .inq-form__note{margin:.6rem 0 0}
+#content .sp-form.is-sent > :not(.sp-form__thanks){display:none !important}
+#content .sp-form.is-sent .sp-form__thanks{margin-top:0}
 
 /* ================================================================
    Affiliate page components
@@ -590,7 +595,7 @@ body{overflow-x:clip}
         </div>
       </div>
 
-      <form class="sp-form" action="https://formsubmit.co/info@thesovereignsummit.com" method="POST">
+      <form class="sp-form" data-intake="affiliate" action="https://formsubmit.co/info@thesovereignsummit.com" method="POST">
         <input type="hidden" name="_subject" value="New affiliate request - thesovereignsummit.com">
         <input type="hidden" name="_next" value="https://thesovereignsummit.com/affiliate?sent=1#apply">
         <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
@@ -749,5 +754,6 @@ body{overflow-x:clip}
 })();
 </script>
 
+<script src="js/intake.js?v=6" defer></script>
 </body>
 </html>

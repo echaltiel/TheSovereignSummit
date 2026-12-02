@@ -1,7 +1,7 @@
-// Press pass and volunteer applications.
+// Site application and inquiry forms: volunteer, press, sponsor or partner, affiliate.
 // 1. Checks the fields and says plainly what is missing, next to each field.
 // 2. Sends it to /api/intake, which emails info@ through Brevo and adds the applicant to
-//    the Volunteer or Press list. If that fails, it falls back to FormSubmit.
+//    the matching Brevo list. If that fails, it falls back to FormSubmit.
 // 3. Shows the thank-you or a clear error in place. The page never navigates away.
 // Add ?check=1 to the page address to run the whole flow without sending anything.
 (function () {
@@ -10,7 +10,7 @@
   var params = new URLSearchParams(location.search);
   var btn = form.querySelector('[type=submit]');
   var btnHTML = btn ? btn.innerHTML : '';
-  var thanks = form.querySelector('.inq-form__thanks');
+  var thanks = form.querySelector('.inq-form__thanks, .sp-form__thanks');
 
   // After a send, show the thank-you in place of the fields.
   if (params.get('sent') === '1' && thanks) {
@@ -27,9 +27,9 @@
   note.className = 'inq-form__note';
   note.setAttribute('role', 'alert');
   note.hidden = true;
-  if (btn) btn.insertAdjacentElement('afterend', note);
+  if (btn) (btn.closest('.sp-form__foot') || btn).insertAdjacentElement('afterend', note);
 
-  function fieldOf(el) { return el.closest ? el.closest('.inq-form__field') : null; }
+  function fieldOf(el) { return el.closest ? el.closest('.inq-form__field, .sp-field') : null; }
   function msgFor(el) {
     var v = el.validity;
     if (v.valueMissing) return el.tagName === 'SELECT' ? 'Please choose one.' : 'Please fill this in.';
