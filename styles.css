@@ -6382,16 +6382,26 @@ body.menu-open{overflow:hidden}
 .nav__pb:hover{opacity:.8}
 @media (min-width:1281px){.nav--pb .nav__brandset{--sh:clamp(70px,calc(70px + (100vw - 1281px) * .0625),80px)}}
 @media (max-width:600px){.nav--pb .nav__brandset{--sh:min(57px,14.5vw)}}
-/* Inner pages: dated Summit mark at the homepage size, with the BitGo credit under the date line,
-   centred under the whole mark (centre 2.574 x sh). Date line ends at .947 x sh; the mark's ink starts at .076 x sh,
-   so the brandset is pulled up by that much to centre the ink, not the image box. */
-.nav--pbd{height:124px}
-.nav--pbd .nav__brandset{--sh:80px;--cw:169px;display:flex;flex-direction:column;align-items:flex-start;min-width:0;flex:none;margin-top:calc(var(--sh) * -.076)}
-.nav--pbd .nav__brand{display:block;line-height:0}
-.nav--pbd .nav__brand img{height:var(--sh);width:auto;max-width:none}
-.nav--pbd .nav__pb{margin:calc(var(--sh) * -.053 + 7px) 0 0 calc(var(--sh) * 2.574 - var(--cw) / 2)}
-@media (min-width:1281px){.nav--pbd .nav__brandset{--sh:clamp(70px,calc(70px + (100vw - 1281px) * .0625),80px)}}
-@media (max-width:600px){.nav--pbd{height:102px}.nav--pbd .nav__brandset{--sh:min(57px,14.5vw)}}
+/* Header (v317), all pages: the homepage lockup (undated mark, Presented by BitGo centred under it), plus one
+   coral serif italic line, place then dates, centred over the menu. At 1280 and below, where the menu is
+   behind the toggle, the line moves to the top of the open menu, place above dates. */
+.nav__menu{position:relative;align-self:stretch;display:flex;align-items:center}
+.nav__when{position:absolute;left:50%;top:25.5px;transform:translate(-50%,-50%);display:flex;align-items:baseline;margin:0;white-space:nowrap;color:var(--gold);pointer-events:none}
+/* Laptop spacing (picked Dec 2): the place-and-dates line and the menu spread evenly down the 110px bar,
+   equal space above the line's capitals, between the two rows, and below the menu's capitals
+   (line caps about 28 to 42px, menu caps about 70 to 82px). Buy Tickets stays centred on the pair. */
+.nav--in{--sh:80px}
+@media (min-width:1281px){
+  .nav--in{--sh:clamp(70px,calc(70px + (100vw - 1281px) * .0625),80px)}
+  .nav--in .nav__menu{top:18.4px}
+  .nav--in .nav__when{top:16.2px}
+}
+.mobile-menu__when{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:0 0 1.1rem;color:var(--gold)}
+.mobile-menu__when .when__sep{display:none}
+.when--a{font-family:var(--fd);font-style:italic;font-weight:400;font-size:1.25rem;line-height:1;letter-spacing:.01em}
+.when__sep{margin:0 .5em;opacity:.7}
+@media (max-width:1280px){.nav__menu{display:none}}
+@media (max-width:600px){.nav--in{height:102px}}
 
 /* v310: Platinum sponsor feature card (BitGo). Logo on top, one line and links under it, centred like the other tiers. */
 #content .sp-feature{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;width:min(100%,540px);border:1px solid rgba(244,236,224,.14);border-radius:16px;overflow:hidden;background:radial-gradient(120% 140% at 50% 0%,rgba(244,236,224,.06),rgba(244,236,224,.012) 60%),#0A1224;text-align:center}

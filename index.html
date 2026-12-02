@@ -33,12 +33,12 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://api.coinbase.com" crossorigin>
 <link rel="preconnect" href="https://api.coingecko.com" crossorigin>
 <link rel="preconnect" href="https://api.fiscaldata.treasury.gov" crossorigin>
 <link rel="preconnect" href="https://api.eia.gov" crossorigin>
-<link rel="stylesheet" href="styles.css?v=316">
+<link rel="stylesheet" href="styles.css?v=317">
 <script>if(location.hash==='#leadership')location.replace('/team#leadership');</script>
 <style>
 /* Homepage hero, Oct 2026 redesign: photo hero, the four "On stage" pillars,
@@ -224,6 +224,8 @@
 .h8__where{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px clamp(16px,2vw,28px);margin-top:var(--g-where)}
 .h8__venue{font-family:var(--fd);font-weight:400;font-size:var(--f-venue);line-height:1.05;letter-spacing:0;text-transform:none;white-space:nowrap;color:var(--gold);text-shadow:0 1px 2px rgba(4,10,24,.55),0 2px 18px rgba(4,10,24,.6)}
 .h8__date{font-family:var(--fm);font-weight:700;font-size:var(--f-date);line-height:1.2;letter-spacing:.18em;white-space:nowrap;color:rgba(244,236,224,.94);text-shadow:0 1px 8px rgba(19,30,51,.9)}
+/* v317: on laptops the dates and place sit in the coral line above the menu, so the hero drops its own line. At 1280 and below (menu behind the toggle) the hero keeps it. */
+@media (min-width:1281px){.h8__where{display:none}}
 
 /* One line on wide screens: the lead, then the highlighted line, same size. */
 .h8__pitch{display:flex;flex-wrap:nowrap;align-items:baseline;column-gap:.55em;margin:var(--g-pitch) 0 0;font-size:var(--f-pitch)}
@@ -573,7 +575,7 @@
     </div>
   </a>
   <div class="nav-wrap" id="navWrap">
-    <nav class="nav nav--pb">
+    <nav class="nav nav--pb nav--in">
       <div class="nav__brandset">
         <a class="nav__brand" href="#top" aria-label="The Sovereign Summit">
           <img src="images/nav-bar-header.png?v=2" alt="The Sovereign Summit" fetchpriority="high">
@@ -581,33 +583,36 @@
         <a class="nav__pb" href="https://bitgo.com/" target="_blank" rel="noopener"><img src="/images/presented-by-bitgo.svg?v=4" alt="Presented by BitGo" width="169" height="29"></a>
       </div>
       <div class="nav__sp nav__sp--2" aria-hidden="true"></div>
-      <ul class="nav__links">
-        <li><a class="nav__link" href="/speakers">Speakers</a></li>
-        <li><a class="nav__link" href="/sponsors">Sponsors</a></li>
-        <li><a class="nav__link" href="/vip">VIP</a></li>
-        <li class="nav__item--dd">
-          <button type="button" class="nav__link nav__dd-toggle" aria-expanded="false" aria-haspopup="true">Schedule <span class="nav__chev" aria-hidden="true">▾</span></button>
-          <div class="nav__dd">
-            <a class="nav__dd-link" href="/agenda">Summit Agenda</a>
-            <a class="nav__dd-link" href="/events">Events &amp; Experiences</a>
-          </div>
-        </li>
-        <li class="nav__item--dd">
-          <button type="button" class="nav__link nav__dd-toggle" aria-expanded="false" aria-haspopup="true">Venue <span class="nav__chev" aria-hidden="true">&#9662;</span></button>
-          <div class="nav__dd">
-            <a class="nav__dd-link" href="/hotel">Hotel</a>
-            <a class="nav__dd-link" href="/convention-center">Convention Center</a>
-          </div>
-        </li>
-        <li class="nav__item--dd">
-          <button type="button" class="nav__link nav__dd-toggle" aria-expanded="false" aria-haspopup="true">About <span class="nav__chev" aria-hidden="true">▾</span></button>
-          <div class="nav__dd">
-            <a class="nav__dd-link" href="/faq">FAQ</a>
-            <a class="nav__dd-link" href="/mission">Mission</a>
-            <a class="nav__dd-link" href="/leadership">Leadership</a>
-          </div>
-        </li>
-      </ul>
+      <div class="nav__menu">
+        <p class="nav__when when--a"><span class="when__where">Fontainebleau, Miami Beach</span><span class="when__sep" aria-hidden="true">&middot;</span>Thursday, February 4 &ndash; Sunday, February 7</p>
+        <ul class="nav__links">
+          <li><a class="nav__link" href="/speakers">Speakers</a></li>
+          <li><a class="nav__link" href="/sponsors">Sponsors</a></li>
+          <li><a class="nav__link" href="/vip">VIP</a></li>
+          <li class="nav__item--dd">
+            <button type="button" class="nav__link nav__dd-toggle" aria-expanded="false" aria-haspopup="true">Schedule <span class="nav__chev" aria-hidden="true">▾</span></button>
+            <div class="nav__dd">
+              <a class="nav__dd-link" href="/agenda">Summit Agenda</a>
+              <a class="nav__dd-link" href="/events">Events &amp; Experiences</a>
+            </div>
+          </li>
+          <li class="nav__item--dd">
+            <button type="button" class="nav__link nav__dd-toggle" aria-expanded="false" aria-haspopup="true">Venue <span class="nav__chev" aria-hidden="true">&#9662;</span></button>
+            <div class="nav__dd">
+              <a class="nav__dd-link" href="/hotel">Hotel</a>
+              <a class="nav__dd-link" href="/convention-center">Convention Center</a>
+            </div>
+          </li>
+          <li class="nav__item--dd">
+            <button type="button" class="nav__link nav__dd-toggle" aria-expanded="false" aria-haspopup="true">About <span class="nav__chev" aria-hidden="true">▾</span></button>
+            <div class="nav__dd">
+              <a class="nav__dd-link" href="/faq">FAQ</a>
+              <a class="nav__dd-link" href="/mission">Mission</a>
+              <a class="nav__dd-link" href="/leadership">Leadership</a>
+            </div>
+          </li>
+        </ul>
+      </div>
       <div class="nav__sp" aria-hidden="true"></div>
       <div class="nav__sp" aria-hidden="true"></div>
       <div class="nav__actions">
@@ -622,6 +627,7 @@
 
 <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
   <div class="mobile-menu__inner">
+    <p class="mobile-menu__when when--a"><span class="when__where">Fontainebleau, Miami Beach</span><span class="when__sep" aria-hidden="true">&middot;</span><span>Thursday, February 4 &ndash; Sunday, February 7</span></p>
     <ul class="mobile-menu__links">
       <li><a class="mobile-menu__link" href="/speakers">Speakers <span aria-hidden="true">→</span></a></li>
       <li><a class="mobile-menu__link" href="/sponsors">Sponsors <span aria-hidden="true">→</span></a></li>
