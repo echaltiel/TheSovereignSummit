@@ -56,3 +56,22 @@ export async function addContact(key, payload) {
 export function validEmail(e) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 }
+
+// Fixed confirmation to the applicant, from info@, with info@ in BCC.
+// It never echoes what the applicant typed, so the form can't be used to send other text to anyone.
+export async function mailApplicant(key, to, subject, paragraphs) {
+  const sign = ['The Sovereign Summit', 'thesovereignsummit.com'];
+  const html = paragraphs.map(function (p) {
+    return '<p style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#222;margin:0 0 14px">' + esc(p) + '</p>';
+  }).join('') + '<p style="font-family:Arial,sans-serif;font-size:14px;line-height:1.5;color:#222;margin:0">' + sign.map(esc).join('<br>') + '</p>';
+  const text = paragraphs.join('\n\n') + '\n\n' + sign.join('\n');
+  try {
+    const r = await brevo(key, '/smtp/email', {
+      sender: SENDER, to: [{ email: to }], bcc: [{ email: INFO }], replyTo: SENDER,
+      subject: subject, htmlContent: html, textContent: text
+    }, 10000);
+    return r.ok;
+  } catch (err) {
+    return false;
+  }
+}
