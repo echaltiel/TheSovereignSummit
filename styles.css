@@ -6380,6 +6380,10 @@ body.menu-open{overflow:hidden}
 .nav__pb{display:block;margin:calc(var(--sh) * -.15) 0 0 calc(var(--sh) * 2.574 - var(--cw) / 2);line-height:0;transition:opacity .2s}
 .nav__pb img{display:block;width:var(--cw);height:auto}
 .nav__pb:hover{opacity:.8}
+/* v320 (Dec 2): the mark's image has clear space above the bolt (.081 x its height) and none under the credit,
+   so centring the box left more room above than below. Lifted by half that space, the visible lockup is centred:
+   equal space above the bolt and below the credit at every width (homepage phones: see index.html). */
+.nav--pb .nav__brandset{position:relative;top:calc(var(--sh) * -.0406)}
 @media (min-width:1281px){.nav--pb .nav__brandset{--sh:clamp(70px,calc(70px + (100vw - 1281px) * .0625),80px)}}
 @media (max-width:600px){.nav--pb .nav__brandset{--sh:min(57px,14.5vw)}}
 /* Header (v317), all pages: the homepage lockup (undated mark, Presented by BitGo centred under it), plus one
