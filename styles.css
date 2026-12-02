@@ -3188,6 +3188,12 @@ body.menu-open{overflow:hidden}
 }
 @media (max-width:860px){#content .footer__top--3col{grid-template-columns:1fr;gap:2.25rem}}
 #content .footer__news .footer__brand-mark--nav{max-width:340px;width:100%;height:auto;margin:0 0 1.5rem;display:block}
+/* v323 (Dec 2): footer lockup matches the header: the Summit mark with Presented by BitGo centred under it (2.574 x the
+   mark's height from its left edge), drawn .15 x that height up into the mark. The credit stays 169px wide, BitGo's minimum.
+   The mark's height follows the block's width (394/2020 of it). */
+#content .footer__brandset{container-type:inline-size;max-width:340px;margin:0 0 1.5rem}
+#content .footer__news .footer__brandset .footer__brand-mark--nav{max-width:none;margin:0}
+#content .footer__brandset .footer__pb{--sh:calc(100cqw * .19505);--cw:169px;width:var(--cw)}
 #content .footer__news-copy{margin-bottom:1.25rem !important}
 #content .footer__news .footer__col-label{margin-bottom:.5rem}
 #content .footer__news-copy{font-family:var(--fd);font-size:1.02rem;line-height:1.5;color:var(--dk-c72);margin:0 0 1rem}
