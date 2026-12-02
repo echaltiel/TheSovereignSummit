@@ -6545,3 +6545,22 @@ body.menu-open{overflow:hidden}
 #content .vip-night__pb{display:inline-flex;align-items:center;gap:.55rem;margin:-.35rem 1.15rem 1.2rem;font-family:var(--fm);font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,236,224,.62);text-decoration:none;transition:opacity .2s}
 #content .vip-night__pb:hover{opacity:.8}
 #content .vip-night__pb img{display:block;width:auto;height:1rem}
+
+/* v331: press page, three routes above the application */
+#content .press-intro{max-width:880px;margin:0 auto 2.4rem}
+#content .press-intro__facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem 1.4rem;margin:0 0 1.4rem;font-family:var(--fm);font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--dk-c72,rgba(244,236,224,.72))}
+#content .press-intro__facts span{white-space:nowrap}
+#content .press-intro__facts span + span::before{content:"\25C6";color:var(--accent,#FF6941);font-size:.5rem;margin-right:1.4rem;position:relative;top:-.15em}
+#content .press-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+#content .press-route{display:flex;flex-direction:column;gap:.55rem;min-width:0;border:1px solid var(--dk-rule-str,rgba(244,236,224,.34));border-radius:16px;padding:1.15rem 1.2rem 1.1rem;background:var(--dk-card,#1E2E4E);color:var(--dk-c,#F4ECE0);text-decoration:none;transition:border-color .2s,transform .2s}
+#content .press-route:hover,#content .press-route:focus-visible{border-color:var(--accent,#FF6941);transform:translateY(-2px)}
+#content .press-route__label{font-family:var(--fm);font-size:.8rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--accent,#FF6941)}
+#content .press-route__copy{font-family:var(--fd);font-size:1.12rem;line-height:1.35;flex:1}
+#content .press-route__go{font-family:var(--fm);font-size:.66rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dk-c72,rgba(244,236,224,.72));overflow-wrap:anywhere}
+#content .press-intro__note{margin:1.2rem 0 0;text-align:center;font-family:var(--fd);font-size:1.05rem;line-height:1.5;color:var(--dk-c72,rgba(244,236,224,.72))}
+#content .press-apply__title{max-width:720px;margin:0 auto 1.3rem;font-family:var(--fd);font-weight:400;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.1;color:var(--dk-c,#F4ECE0);scroll-margin-top:calc(var(--header-h) + 1rem)}
+@media (max-width:760px){
+  #content .press-routes{grid-template-columns:minmax(0,1fr)}
+  #content .press-route{padding:1rem 1.1rem}
+  #content .press-route__copy{flex:none}
+}
