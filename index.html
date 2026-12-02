@@ -457,6 +457,39 @@
   .fold8:has(.price-clock){--k:70px;--h-clock:calc(var(--g-btn) + var(--h-cbox));--lab-at:600px;--h-clock-min:calc(6px + 3.4rem)}
 }
 
+/* ---- v341: hero buttons bigger, and centred in the space between the speaker faces and "On stage" ----
+   The headline block keeps its place at the top; whatever height is spare
+   below the faces is split evenly above and below the button row. --c-top is
+   the space above the "On stage" label, so the gap under the buttons counts it.
+   Not in the short-and-wide layout, which keeps its compact block. */
+.fold8{--c-top:var(--c-pt)}
+@media (max-width:600px),(max-width:699.98px) and (min-height:575px){
+  .fold8{--c-top:var(--sec-pt);--h-btn:max(2.75rem,min(3.5rem,calc(var(--u) * 56)))}
+}
+@media (max-width:600px){
+  .fold8{
+    --h-btn2:max(2.625rem,min(3.25rem,calc(var(--u) * 52)));
+    --f-btn:min(5.3vw,max(1rem,min(1.25rem,calc(var(--u) * 20))));
+    --f-btn2:min(4.6vw,max(.94rem,min(1.125rem,calc(var(--u) * 18))));
+  }
+}
+@media (min-width:700px) and (min-height:575px){
+  .fold8{
+    --h-btn:max(3.25rem,min(5.25rem,calc(var(--u) * 100)));
+    --f-btn:min(2.6vw,max(1.2rem,min(1.65rem,calc(var(--u) * 33))));
+    --px-btn:max(32px,min(60px,calc(var(--u) * 62)));
+    --px-btn2:max(26px,min(46px,calc(var(--u) * 48)));
+  }
+}
+@media (min-width:700px) and (max-width:1023.98px) and (min-height:575px){
+  .fold8{--px-btn:max(26px,min(44px,calc(var(--u) * 44)));--px-btn2:max(22px,min(34px,calc(var(--u) * 34)))}
+}
+@media (max-width:600px),(min-height:575px){
+  .h8{padding-bottom:max(0px,calc(var(--g-ctas) - var(--c-top)))}
+  .h8__in{flex:1 0 auto;display:flex;flex-direction:column}
+  .h8 .hero__ctas{margin:auto 0 !important;padding-top:var(--g-ctas)}
+}
+
 /* ---- Short and wide: over 600px wide, 574px tall or less ----
    Phones on their side, squat windows. One compact hero block (text lines
    side by side, buttons in a row) and the pillars as a row of titles. */
