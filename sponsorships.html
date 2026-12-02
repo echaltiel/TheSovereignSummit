@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=329">
+<link rel="stylesheet" href="styles.css?v=330">
 
 <style>
 /* ================================================================
@@ -1701,6 +1701,11 @@ body{overflow-x:clip}
   var explore=document.querySelector('.sp-hero__actions a[href="#package-grid"]');
   var grid=document.getElementById('package-grid');
   if(!explore||!grid)return;
+  /* A link straight to #package-grid focuses the grid on load; hide that ring until the grid loses focus, so keyboard focus later still shows it */
+  if(location.hash==='#package-grid'){
+    grid.classList.add('is-hash-focus');
+    grid.addEventListener('blur',function(){grid.classList.remove('is-hash-focus');},{once:true});
+  }
   explore.addEventListener('click',function(e){
     e.preventDefault();
     grid.querySelectorAll('details[open]').forEach(function(item){item.removeAttribute('open');});

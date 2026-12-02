@@ -6530,3 +6530,18 @@ body.menu-open{overflow:hidden}
   #content #partnersGrid > .partner--cta:nth-child(odd) .partner__portrait{aspect-ratio:4.27/1 !important}
   #content #partnersGrid > .partner--cta:nth-child(odd) .partner__photo{inset:0;width:100% !important;height:100% !important;object-fit:contain;padding:1.4rem 1rem !important;box-sizing:border-box}
 }
+
+/* v330: leadership at tablet width, a lone last card spans the row: photo under the left column, text under the right */
+@media (min-width:721px) and (max-width:1100px){
+  #content .tm2-grid > .tm2-card:last-child:nth-child(odd){grid-column:1 / -1;display:grid;grid-template-columns:calc(50% - .75rem - 1px) minmax(0,1fr);align-items:start}
+  #content .tm2-grid > .tm2-card:last-child:nth-child(odd) .tm2-card__body{padding:1.6rem 1.45rem 1.6rem calc(1.45rem + 1.5rem + 2px)}
+}
+/* v330: no focus ring on the package grid when the page opens at #package-grid */
+#content #package-grid.is-hash-focus:focus{outline:none}
+/* v330: BitGo credit on the Welcome Reception card and the VIP page */
+#content .side-event__sponsor--logo{gap:.55rem}
+#content .side-event__sponsor-logo{display:block;width:auto;height:.95rem;flex:none}
+@media (max-width:720px){#content .side-event__sponsor-logo{height:1.05rem}}
+#content .vip-night__pb{display:inline-flex;align-items:center;gap:.55rem;margin:-.35rem 1.15rem 1.2rem;font-family:var(--fm);font-size:.6rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(244,236,224,.62);text-decoration:none;transition:opacity .2s}
+#content .vip-night__pb:hover{opacity:.8}
+#content .vip-night__pb img{display:block;width:auto;height:1rem}
