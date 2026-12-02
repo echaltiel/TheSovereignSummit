@@ -6400,6 +6400,11 @@ body.menu-open{overflow:hidden}
 .mobile-menu__when .when__sep{display:none}
 .when--a{font-family:var(--fd);font-style:italic;font-weight:400;font-size:1.25rem;line-height:1;letter-spacing:.01em}
 .when__sep{margin:0 .5em;opacity:.7}
+/* v318: the venue in Jost (Google's open Futura analogue), wide-tracked capitals after the Fontainebleau logo,
+   FONTAINEBLEAU a weight heavier than MIAMI BEACH as on the logo. The dates stay in the serif italic. */
+.when__where{font-family:'Jost','Futura','Century Gothic',sans-serif;font-style:normal;font-weight:400;font-size:12px;line-height:1;letter-spacing:.28em;text-transform:uppercase;margin-right:-.28em}
+.when__fb{font-weight:500}
+.mobile-menu__when .when__where{font-size:13px;margin-right:0}
 @media (max-width:1280px){.nav__menu{display:none}}
 @media (max-width:600px){.nav--in{height:102px}}
 
