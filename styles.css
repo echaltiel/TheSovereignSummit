@@ -6364,3 +6364,44 @@ body.menu-open{overflow:hidden}
 
 /* v308 */
 #content .footer__x + .footer__x{margin-left:1.1rem}
+
+/* BitGo presenting-sponsor credit (Platinum). Laptops and tablets: the dated
+   Summit logo, a thin rule, then "PRESENTING SPONSOR" over BitGo's logo
+   (images/presented-by-bitgo-stacked.svg). Between 1281 and about 1330px the
+   logo shrinks to make room for the menu. Phones: the one-line credit
+   (images/presented-by-bitgo.svg) sits under the date line, as wide as it. BitGo's logo is
+   30px tall on laptops and at least 28.5px on phones, at or above its 84px minimum width. */
+.nav--pb .nav__brandset{--sh:clamp(46px,calc((100vw - 1040px) / 5.127),60px);--ch:29px;display:flex;align-items:center;min-width:0}
+.nav--pb .nav__brand img{height:var(--sh);max-width:none}
+.nav__pb{display:block;flex:none;margin-left:11px;padding-left:11px;border-left:1px solid rgba(244,236,224,.22);transition:opacity .2s}
+.nav__pb img{display:block;width:143px;height:auto}
+.nav__pb:hover{opacity:.8}
+.nav__pb picture{display:block}
+@media (max-width:1280px){.nav--pb .nav__brandset{--sh:60px}}
+@media (max-width:600px){
+  .nav--pb .nav__brandset{--sh:min(50px,12.8vw);flex-direction:column;align-items:flex-start}
+  /* Credit spans the date line: its ends line up with the rules either side of
+     the dates (4.231 x the mark's height, centred at 2.959 x). It never goes
+     below 208px wide, which keeps BitGo's logo at its 84px minimum. */
+  .nav__pb{margin:calc(var(--sh) * .08) 0 0 max(0px,calc(var(--sh) * 2.959 - max(var(--sh) * 2.1155,104px)));padding:0;border:0}
+  .nav__pb img{width:max(calc(var(--sh) * 4.231),208px);height:auto}
+}
+
+/* v309: Platinum sponsor feature card (BitGo). Logo panel beside the company text; stacked on phones. */
+#content .sp-feature{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);width:min(100%,820px);border:1px solid rgba(244,236,224,.14);border-radius:16px;overflow:hidden;background:radial-gradient(120% 140% at 50% 0%,rgba(244,236,224,.06),rgba(244,236,224,.012) 60%),#0A1224;text-align:left}
+#content .sp-feature__logo{display:flex;align-items:center;justify-content:center;padding:clamp(1.75rem,4vw,2.75rem);border-right:1px solid rgba(244,236,224,.10);background:#0A1224;transition:background-color .25s ease}
+#content .sp-feature__logo img{display:block;width:100%;max-width:250px;min-width:120px;height:auto}
+#content .sp-feature__logo:hover{background:#0E1830}
+#content .sp-feature__body{display:flex;flex-direction:column;gap:.9rem;min-width:0;padding:clamp(1.5rem,3vw,2.1rem) clamp(1.4rem,3vw,2.2rem)}
+#content .sp-feature__eyebrow{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+#content .sp-feature__desc{margin:0;font-size:.95rem;line-height:1.6;color:rgba(244,236,224,.82)}
+#content .sp-feature__links{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1.2rem;padding-top:.2rem}
+#content .sp-feature__links a{display:inline-flex;align-items:center;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#F4ECE0;text-decoration:none;transition:color .2s}
+#content .sp-feature__links a:hover,#content .sp-feature__links a:focus-visible{color:var(--accent)}
+@media (max-width:600px){
+  #content .sp-feature{grid-template-columns:minmax(0,1fr)}
+  #content .sp-feature__logo{border-right:0;border-bottom:1px solid rgba(244,236,224,.10);padding:2rem 1.5rem}
+  #content .sp-feature__logo img{max-width:200px}
+  #content .sp-feature__desc{font-size:.9rem}
+}
+@media (prefers-reduced-motion:reduce){#content .sp-feature__logo,#content .sp-feature__links a{transition:none}}
