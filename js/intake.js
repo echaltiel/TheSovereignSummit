@@ -1,7 +1,7 @@
 // Press pass and volunteer applications.
 // 1. Checks the fields and says plainly what is missing, next to each field.
 // 2. Sends a copy to /api/intake (Brevo) in the background. It never waits on Brevo.
-// 3. Sends the form to email through FormSubmit's AJAX endpoint, with a 20 second limit,
+// 3. Sends the form to email through FormSubmit's AJAX endpoint, with a 45 second limit,
 //    and shows the thank-you or a clear error in place. The page never navigates away.
 // Add ?check=1 to the page address to run the whole flow without sending anything.
 (function () {
@@ -113,7 +113,7 @@
       } catch (err) {}
     }
 
-    // Email: send in the background and wait for FormSubmit's answer, at most 20 seconds.
+    // Email: send in the background and wait for FormSubmit's answer, at most 45 seconds.
     // The page never navigates, so it always ends in the thank-you or a clear message.
     var mail = {};
     Object.keys(data).forEach(function (k) {
@@ -122,9 +122,11 @@
     });
     mail._captcha = 'false';
 
-    function done() {
+    function done(slow) {
+      clearTimeout(slowNote);
       form.classList.add('is-sent');
       if (thanks) {
+        if (slow) thanks.textContent += ' If you don\u2019t hear from us within a week, please email info@thesovereignsummit.com.';
         thanks.hidden = false;
         thanks.setAttribute('tabindex', '-1');
         try { thanks.focus({ preventScroll: true }); } catch (err) {}
@@ -132,21 +134,25 @@
       }
     }
     function failed() {
+      clearTimeout(slowNote);
       delete form.dataset.sending;
       if (btn) { btn.disabled = false; btn.innerHTML = btnHTML; }
       note.textContent = 'We could not confirm this was sent. Please try again in a minute, or email info@thesovereignsummit.com.';
       note.hidden = false;
     }
 
-    if (check) { setTimeout(done, 600); return; }
+    // FormSubmit can take a minute to answer. After a few seconds, say so on the button.
+    var slowNote = setTimeout(function () { if (btn) btn.textContent = 'Sending\u2026 this can take a minute'; }, 6000);
 
-    var ctrl = window.AbortController ? new AbortController() : null;
-    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); failed(); timer = null; }, 20000);
+    if (check) { setTimeout(function () { done(params.get('slow') === '1'); }, params.get('slow') === '1' ? 7000 : 600); return; }
+
+    // No answer after 45 seconds: the send is usually still going through, so thank them
+    // and say what to do if they hear nothing. A real network error still shows the error.
+    var timer = setTimeout(function () { timer = null; done(true); }, 45000);
     fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify(mail),
-      signal: ctrl ? ctrl.signal : undefined
+      body: JSON.stringify(mail)
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) {
         if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
