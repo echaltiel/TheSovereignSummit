@@ -495,11 +495,11 @@
   .h8__in{--fon:var(--fw-on)}
   .h8__in::after{content:'';margin-top:auto}
   .h8__pitch{padding-bottom:max(0px,calc(min(var(--g-faces),var(--fon)) - min(6px,var(--fon))))}
-  .h8__faces{margin-top:auto}
+  .h8__faces{margin-top:auto;position:relative;top:calc(-1 * min(var(--fup,6px),var(--fon)))} /* auto margin drops the row's -6px top margin and the subhead line box adds space below its glyphs; lift the row back to true centre */
   .h8 .hero__ctas{padding-top:max(0px,calc(var(--g-ctas) - min(calc(var(--g-ctas) - var(--g-faces) + 6px),var(--fon))))}
 }
 @media (max-width:600px),(max-width:699.98px) and (min-height:575px){
-  .h8__in{--fon:var(--f8-fon,0px)}
+  .h8__in{--fon:var(--f8-fon,0px);--fup:4.5px}
 }
 
 /* ---- Short and wide: over 600px wide, 574px tall or less ----
