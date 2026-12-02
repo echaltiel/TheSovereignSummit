@@ -6570,3 +6570,12 @@ body.menu-open{overflow:hidden}
   #content .press-intro__facts{flex-direction:column;gap:.35rem}
   #content .press-intro__facts span + span::before{content:none}
 }
+
+/* v334: volunteer form, checkbox groups */
+#content .inq-form__checks{border:0;margin:0;padding:0;min-width:0}
+#content .inq-form__opts{display:flex;flex-wrap:wrap;gap:.55rem}
+#content .inq-form__opts label{display:inline-flex;align-items:center;gap:.55rem;padding:.6rem .85rem;border:1px solid var(--dk-rule);border-radius:8px;background:rgba(244,236,224,.05);font-family:var(--fb);font-size:.95rem;color:var(--dk-c);cursor:pointer;transition:border-color .2s}
+#content .inq-form__opts label:hover{border-color:rgba(244,236,224,.5)}
+#content .inq-form__opts label:has(input:checked){border-color:var(--gold)}
+#content .inq-form__opts input{width:1rem;height:1rem;margin:0;accent-color:var(--accent,#FF6941)}
+#content .press.volunteer .press-intro{margin-bottom:2rem}
