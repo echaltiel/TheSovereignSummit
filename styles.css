@@ -6603,3 +6603,4 @@ body.menu-open{overflow:hidden}
 /* Venue line in every event popup: keep the venue name on one line, stack it over the address on phones */
 .sev-modal .side-event__venue-name{white-space:nowrap}
 @media (max-width:720px){.sev-modal .side-event__venue{flex-direction:column;align-items:flex-start;gap:.3rem}}
+.sev-modal .side-event__venue-label{text-wrap:balance}
