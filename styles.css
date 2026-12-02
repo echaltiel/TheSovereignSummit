@@ -6382,6 +6382,16 @@ body.menu-open{overflow:hidden}
 .nav__pb:hover{opacity:.8}
 @media (min-width:1281px){.nav--pb .nav__brandset{--sh:clamp(70px,calc(70px + (100vw - 1281px) * .0625),80px)}}
 @media (max-width:600px){.nav--pb .nav__brandset{--sh:min(57px,14.5vw)}}
+/* Inner pages: dated Summit mark at the homepage size, with the BitGo credit under the date line,
+   centred under the whole mark (centre 2.574 x sh). Date line ends at .947 x sh; the mark's ink starts at .076 x sh,
+   so the brandset is pulled up by that much to centre the ink, not the image box. */
+.nav--pbd{height:124px}
+.nav--pbd .nav__brandset{--sh:80px;--cw:169px;display:flex;flex-direction:column;align-items:flex-start;min-width:0;flex:none;margin-top:calc(var(--sh) * -.076)}
+.nav--pbd .nav__brand{display:block;line-height:0}
+.nav--pbd .nav__brand img{height:var(--sh);width:auto;max-width:none}
+.nav--pbd .nav__pb{margin:calc(var(--sh) * -.053 + 7px) 0 0 calc(var(--sh) * 2.574 - var(--cw) / 2)}
+@media (min-width:1281px){.nav--pbd .nav__brandset{--sh:clamp(70px,calc(70px + (100vw - 1281px) * .0625),80px)}}
+@media (max-width:600px){.nav--pbd{height:102px}.nav--pbd .nav__brandset{--sh:min(57px,14.5vw)}}
 
 /* v310: Platinum sponsor feature card (BitGo). Logo on top, one line and links under it, centred like the other tiers. */
 #content .sp-feature{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;width:min(100%,540px);border:1px solid rgba(244,236,224,.14);border-radius:16px;overflow:hidden;background:radial-gradient(120% 140% at 50% 0%,rgba(244,236,224,.06),rgba(244,236,224,.012) 60%),#0A1224;text-align:center}
