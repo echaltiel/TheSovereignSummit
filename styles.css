@@ -3112,15 +3112,16 @@ body.menu-open{overflow:hidden}
   #content .partner--cta .partner__photo{padding:.35rem}
 }
 
-/* ===== "50+ more speakers" card ===== */
-#content .speakers__grid .speaker.speaker--more{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:.4rem;height:100%;padding:2rem 1rem}
-#content .speaker--more .speaker__more-num{font-family:var(--fd);font-size:clamp(3.4rem,5.5vw,5rem);line-height:1;color:var(--dk-c)}
-#content .speaker--more .speaker__more-label{font-family:var(--fb);font-weight:800;font-size:clamp(1rem,1.4vw,1.25rem);letter-spacing:.08em;text-transform:uppercase;color:var(--dk-c)}
+/* ===== "More speakers to be announced" card =====
+   No count: "More Speakers" is the display line, a short coral rule, then the caps line. */
+#content .speakers__grid .speaker.speaker--more{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:0;height:100%;padding:2rem 1rem}
+#content .speaker--more .speaker__more-label{font-family:var(--fd);font-weight:400;font-size:clamp(2.9rem,4.4vw,4.1rem);line-height:.98;letter-spacing:-.01em;text-transform:none;color:var(--dk-c)}
+#content .speaker--more .speaker__more-label::after{content:"";display:block;width:32px;height:2px;margin:1.15rem auto 1rem;background:var(--accent,#FF6941)}
 #content .speaker--more .speaker__more-sub{font-family:var(--fm);font-size:.78rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--dk-c72)}
 @media (max-width:520px){
-  #content .speaker--more{gap:.3rem;padding:1.6rem .75rem}
-  #content .speaker--more .speaker__more-num{font-size:2.6rem}
-  #content .speaker--more .speaker__more-label{font-size:.82rem;letter-spacing:.06em}
+  #content .speaker--more{padding:1.6rem .75rem}
+  #content .speaker--more .speaker__more-label{font-size:2.3rem}
+  #content .speaker--more .speaker__more-label::after{width:24px;margin:.8rem auto .7rem}
   #content .speaker--more .speaker__more-sub{font-size:.58rem;letter-spacing:.16em}
 }
 
