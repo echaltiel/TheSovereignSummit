@@ -6365,27 +6365,20 @@ body.menu-open{overflow:hidden}
 /* v308 */
 #content .footer__x + .footer__x{margin-left:1.1rem}
 
-/* BitGo presenting-sponsor credit (Platinum). Laptops and tablets: the dated
-   Summit logo, a thin rule, then "PRESENTING SPONSOR" over BitGo's logo
-   (images/presented-by-bitgo-stacked.svg). Between 1281 and about 1330px the
-   logo shrinks to make room for the menu. Phones: the one-line credit
-   (images/presented-by-bitgo.svg) sits under the date line, as wide as it. BitGo's logo is
-   30px tall on laptops and at least 28.5px on phones, at or above its 84px minimum width. */
-.nav--pb .nav__brandset{--sh:clamp(46px,calc((100vw - 1040px) / 5.127),60px);--ch:29px;display:flex;align-items:center;min-width:0}
+/* BitGo presenting-sponsor credit (Platinum), homepage only. The undated
+   Summit logo with the one-line credit (images/presented-by-bitgo.svg) under
+   the lettering, as wide as it: left edge at 0.8426 x the mark's height, width
+   4.231 x, top at 0.868 x (the space under the lettering, right of the bolt).
+   Laptops: mark 58px tall, credit 245 x 34px. Phones: mark up to 50px, credit
+   never below 208px wide, which keeps BitGo's logo at its 84px minimum. */
+.nav--pb{height:96px}
+.nav--pb .nav__brandset{--sh:58px;display:flex;flex-direction:column;align-items:flex-start;min-width:0;flex:none}
+.nav--pb .nav__brand{display:block;line-height:0}
 .nav--pb .nav__brand img{height:var(--sh);max-width:none}
-.nav__pb{display:block;flex:none;margin-left:11px;padding-left:11px;border-left:1px solid rgba(244,236,224,.22);transition:opacity .2s}
-.nav__pb img{display:block;width:143px;height:auto}
+.nav__pb{display:block;margin:calc(var(--sh) * -.132) 0 0 calc(var(--sh) * .8426);line-height:0;transition:opacity .2s}
+.nav__pb img{display:block;width:max(calc(var(--sh) * 4.231),208px);height:auto}
 .nav__pb:hover{opacity:.8}
-.nav__pb picture{display:block}
-@media (max-width:1280px){.nav--pb .nav__brandset{--sh:60px}}
-@media (max-width:600px){
-  .nav--pb .nav__brandset{--sh:min(50px,12.8vw);flex-direction:column;align-items:flex-start}
-  /* Credit spans the date line: its ends line up with the rules either side of
-     the dates (4.231 x the mark's height, centred at 2.959 x). It never goes
-     below 208px wide, which keeps BitGo's logo at its 84px minimum. */
-  .nav__pb{margin:calc(var(--sh) * .08) 0 0 max(0px,calc(var(--sh) * 2.959 - max(var(--sh) * 2.1155,104px)));padding:0;border:0}
-  .nav__pb img{width:max(calc(var(--sh) * 4.231),208px);height:auto}
-}
+@media (max-width:600px){.nav--pb .nav__brandset{--sh:min(50px,12.8vw)}}
 
 /* v310: Platinum sponsor feature card (BitGo). Logo on top, one line and links under it, centred like the other tiers. */
 #content .sp-feature{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;width:min(100%,540px);border:1px solid rgba(244,236,224,.14);border-radius:16px;overflow:hidden;background:radial-gradient(120% 140% at 50% 0%,rgba(244,236,224,.06),rgba(244,236,224,.012) 60%),#0A1224;text-align:center}
