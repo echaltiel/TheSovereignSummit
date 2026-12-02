@@ -21,3 +21,6 @@
 }
 /* Popup venue: name over address at every width */
 .sev-modal .side-event__venue{flex-direction:column !important;align-items:flex-start !important;gap:.3rem !important}
+/* VIP page, Welcome Reception card: credit as its own footer row, logo larger */
+#content .vip-night__pb{display:flex !important;align-items:center;gap:.85rem !important;margin:0 !important;padding:.95rem 1.15rem 1.05rem !important;border-top:1px solid rgba(212,169,60,.2);font-size:.66rem !important}
+#content .vip-night__pb img{height:1.75rem !important}
