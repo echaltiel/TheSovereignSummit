@@ -15,8 +15,8 @@
 <meta property="og:url" content="https://thesovereignsummit.com/order-complete" />
 <meta property="og:title" content="Order Complete · The Sovereign Summit · February 4&ndash;7, 2027" />
 <meta property="og:description" content="AI. Freedom. Energy. Bitcoin. February 4&ndash;7, 2027 at the iconic Fontainebleau in Miami Beach." />
-<meta property="og:image" content="https://thesovereignsummit.com/images/og-image-2027-v3.png" />
-<meta property="og:image:secure_url" content="https://thesovereignsummit.com/images/og-image-2027-v3.png" />
+<meta property="og:image" content="https://thesovereignsummit.com/images/og-image-2027-v4.png" />
+<meta property="og:image:secure_url" content="https://thesovereignsummit.com/images/og-image-2027-v4.png" />
 <meta property="og:image:type" content="image/png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
@@ -27,7 +27,7 @@
 <meta name="twitter:site" content="@sovereignmiami" />
 <meta name="twitter:title" content="Order Complete · The Sovereign Summit · February 4&ndash;7, 2027" />
 <meta name="twitter:description" content="Four days, one hotel. Fontainebleau Miami Beach. February 4-7, 2027." />
-<meta name="twitter:image" content="https://thesovereignsummit.com/images/og-image-2027-v3.png" />
+<meta name="twitter:image" content="https://thesovereignsummit.com/images/og-image-2027-v4.png" />
 <meta name="twitter:image:alt" content="The Sovereign Summit. AI. Freedom. Energy. Bitcoin. February 4-7, 2027 at the Fontainebleau, Miami Beach." />
 
 <link rel="icon" type="image/png" href="/favicon.png" />
@@ -41,13 +41,20 @@
    carries the site header, so this page's own brand bar would duplicate it. Hide it when framed. */
 if (window.self !== window.top) { document.documentElement.className += ' is-embedded'; }
 </script>
-<link rel="stylesheet" href="styles.css?v=307">
+<link rel="stylesheet" href="styles.css?v=308">
 <style>
 /* ===== Order Complete: self-contained utility page ===== */
 .ocx-header{background:var(--dk-page,#131E33);border-bottom:1px solid rgba(244,236,224,.12)}
 .is-embedded .ocx-header{display:none}
 .ocx-header__in{max-width:1160px;margin:0 auto;padding:.45rem var(--gut,clamp(1.25rem,3vw,2.5rem));display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.ocx-header__brand img{height:44px;width:auto;display:block}
+/* Dec 2: same lockup as the site header, the plain mark with Presented by BitGo centred under it (2.574 x the mark's height),
+   drawn .15 x up into the mark; the credit stays 169px wide, BitGo's minimum. */
+.ocx-header__set{--sh:56px;--cw:169px;display:flex;flex-direction:column;align-items:flex-start;flex:none;min-width:0}
+.ocx-header__brand{display:block;line-height:0}
+.ocx-header__brand img{height:var(--sh);width:auto;max-width:none;display:block}
+.ocx-header__pb{display:block;margin:calc(var(--sh) * -.15) 0 0 calc(var(--sh) * 2.574 - var(--cw) / 2);line-height:0;transition:opacity .2s}
+.ocx-header__pb img{display:block;width:var(--cw);height:auto}
+.ocx-header__pb:hover{opacity:.8}
 .ocx-header__back{display:inline-flex;align-items:center;min-height:44px;padding:.55rem 1.3rem;border:1px solid rgba(244,236,224,.35);border-radius:999px;font-family:var(--fm);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#F4ECE0;text-decoration:none;transition:border-color .2s ease,background .2s ease}
 .ocx-header__back:hover{border-color:#F4ECE0;background:rgba(244,236,224,.06)}
 #content{padding-top:0 !important}
@@ -123,7 +130,7 @@ if (window.self !== window.top) { document.documentElement.className += ' is-emb
 }
 @media (max-width:560px){
   .ocx-header__in{padding-top:.4rem;padding-bottom:.4rem}
-  .ocx-header__brand img{height:34px}
+  .ocx-header__set{--sh:40px}
   .ocx-header__back{font-size:.66rem;padding:.4rem .9rem;letter-spacing:.06em}
   #content .ocx-hero__title{font-size:2.2rem}
   #content .ocx-panel{padding:1.1rem 1.15rem}
@@ -142,9 +149,12 @@ if (window.self !== window.top) { document.documentElement.className += ' is-emb
 
 <header class="ocx-header">
   <div class="ocx-header__in">
-    <a class="ocx-header__brand" href="/" aria-label="The Sovereign Summit home">
-      <img src="images/nav-bar-header-withdate.png?v=2" alt="The Sovereign Summit, February 4-7 2027">
-    </a>
+    <div class="ocx-header__set">
+      <a class="ocx-header__brand" href="/" aria-label="The Sovereign Summit home">
+        <img src="images/nav-bar-header.png?v=2" alt="The Sovereign Summit">
+      </a>
+      <a class="ocx-header__pb" href="https://bitgo.com/" target="_blank" rel="noopener"><img src="/images/presented-by-bitgo.svg?v=4" alt="Presented by BitGo" width="169" height="29"></a>
+    </div>
     <a class="ocx-header__back" href="/">Back to Summit &rarr;</a>
   </div>
 </header>
