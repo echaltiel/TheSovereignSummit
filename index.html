@@ -38,7 +38,7 @@
 <link rel="preconnect" href="https://api.coingecko.com" crossorigin>
 <link rel="preconnect" href="https://api.fiscaldata.treasury.gov" crossorigin>
 <link rel="preconnect" href="https://api.eia.gov" crossorigin>
-<link rel="stylesheet" href="styles.css?v=311">
+<link rel="stylesheet" href="styles.css?v=312">
 <script>if(location.hash==='#leadership')location.replace('/team#leadership');</script>
 <style>
 /* Homepage hero, Oct 2026 redesign: photo hero, the four "On stage" pillars,
@@ -84,7 +84,7 @@
 @supports (height:100svh){:root{--vh8:100svh}}
 /* Real header heights. The page script re-measures on load; these keep the
    first paint (and a page with scripts off) from sitting 15 to 20px low. */
-:root{--header-h:133px}
+:root{--header-h:141px}
 @media (max-width:600px){:root{--header-h:calc(33px + clamp(74px,calc(74px + (var(--vh8) - 680px) * .25),102px))}}
 
 /* Phone header, homepage only. iPhone Safari was enlarging the ticker text to
@@ -98,7 +98,7 @@
   #siteHeader .ticker__btc{font-size:clamp(.66rem,calc(.66rem + (var(--vh8) - 680px) * .045),1rem)}
   #siteHeader .nav{height:clamp(74px,calc(74px + (var(--vh8) - 680px) * .25),102px)}
   #siteHeader .nav__brand img{height:clamp(60px,calc(60px + (var(--vh8) - 680px) * .217),86px)}
-  #siteHeader .nav--pb .nav__brandset{--sh:min(clamp(40px,calc(40px + (var(--vh8) - 680px) * .089),50px),12.8vw)}
+  #siteHeader .nav--pb .nav__brandset{--sh:min(clamp(50px,calc(50px + (var(--vh8) - 680px) * .064),57px),14.5vw)}
   #siteHeader .nav--pb .nav__brand img{height:var(--sh)}
 }
 
@@ -578,7 +578,7 @@
         <a class="nav__brand" href="#top" aria-label="The Sovereign Summit">
           <img src="images/nav-bar-header.png?v=2" alt="The Sovereign Summit" fetchpriority="high">
         </a>
-        <a class="nav__pb" href="https://bitgo.com/" target="_blank" rel="noopener"><img src="/images/presented-by-bitgo.svg?v=3" alt="Presenting sponsor: BitGo" width="212" height="29"></a>
+        <a class="nav__pb" href="https://bitgo.com/" target="_blank" rel="noopener"><img src="/images/presented-by-bitgo.svg?v=4" alt="Presented by BitGo" width="169" height="29"></a>
       </div>
       <div class="nav__sp nav__sp--2" aria-hidden="true"></div>
       <ul class="nav__links">
