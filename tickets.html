@@ -39,14 +39,22 @@
 <link rel="preconnect" href="https://api.coingecko.com" crossorigin>
 <link rel="preconnect" href="https://api.fiscaldata.treasury.gov" crossorigin>
 <link rel="preconnect" href="https://api.eia.gov" crossorigin>
-<link rel="stylesheet" href="styles.css?v=324">
+<link rel="stylesheet" href="styles.css?v=325">
 <style>
 #content{padding-top:calc(var(--header-h) + clamp(.6rem,1.5vw,1rem))}
 #content .sec-hd{margin-bottom:clamp(1rem,2vw,1.5rem)}
-#zaprite_checkout{width:1200px;max-width:94vw;height:1040px;margin:0 auto;border-radius:16px;overflow:hidden}
+#zaprite_checkout{width:1200px;max-width:100%;height:1040px;margin:0 auto;border-radius:16px;overflow:hidden;background:#F8F9FA}
+#zaprite_checkout iframe{display:block;width:100%;height:100%;border:0}
+/* Tablet: the checkout stacks to one column here and needs about 1160px, so 1040 cut off the last ticket row. */
+@media (min-width:721px) and (max-width:1080px){#zaprite_checkout{height:1200px}}
+/* Phones: full width so the ticket names have room, but sized to the page (100vw counted the scrollbar and pushed the page sideways).
+   Taller on narrow phones, where the ticket names wrap onto more lines. */
 @media (max-width:720px){
-  #zaprite_checkout{width:100vw;max-width:100vw;margin-left:calc(50% - 50vw);border-radius:0;height:1420px}
+  #zaprite_checkout{width:auto;max-width:none;margin:0 calc(-1 * var(--gut));border-radius:0;height:1340px}
 }
+@media (max-width:440px){#zaprite_checkout{height:1440px}}
+@media (max-width:380px){#zaprite_checkout{height:1520px}}
+.tickets-page .tickets-fullscreen{margin:1.5rem 0 0 !important}
 </style>
 <style id="menu-compact">
 .mobile-menu__link{padding-top:clamp(.5rem,1.4vh,1rem) !important;padding-bottom:clamp(.5rem,1.4vh,1rem) !important;font-size:clamp(.88rem,2.2vh,1.05rem) !important}
@@ -166,7 +174,7 @@
         allow="payment *; clipboard-write"
       ></iframe>
     </div>
-    <p style="text-align:center;margin:1rem 0 0;font-family:var(--fm);font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,236,224,.6);"><a href="https://pay.zaprite.com/pl_wIAImtY5wz" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor">Open full-screen checkout</a></p>
+    <p class="tickets-fullscreen" style="text-align:center;margin:1rem 0 0;font-family:var(--fm);font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(244,236,224,.6);"><a href="https://pay.zaprite.com/pl_wIAImtY5wz" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;border-bottom:1px solid currentColor">Open full-screen checkout</a></p>
   </div>
 </section>
 <script>

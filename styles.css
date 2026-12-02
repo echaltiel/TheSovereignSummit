@@ -6478,3 +6478,43 @@ body.menu-open{overflow:hidden}
 }
 /* Events, laptop: the date column was 138px but "5PM — 6:30PM" needs about 146, which pushed that card's title 8px right of the others. */
 @media (min-width:721px){#content .side-event__when{min-width:152px}}
+/* ===== v325 (Dec 2) held spacing items ===== */
+/* Leadership: each card is as tall as its own text, so the shorter bios don't end in 400px of empty card. */
+#content .tm2-grid{align-items:start}
+/* Homepage speaker carousel on phones and tablets: arrows sit on the middle of the photos, not on the names and titles. */
+@media (min-width:521px) and (max-width:1080px){
+  #content .speakers__rail > .speakers__arrow{top:calc(6px + 1rem + ((100vw - 6vw - .6rem) / 2 - 1.5rem) * .3912)}
+}
+@media (max-width:520px){
+  #content .speakers__rail > .speakers__arrow{top:calc(22px + ((100vw - 46px) / 2 - 24px) * .3912)}
+}
+/* Homepage speaker rows: cards in a row share one height, so the name, title and company sit together at the bottom of each card
+   instead of leaving the spare height as an empty band under the shortest ones. */
+#content #speakersGridTop > .speaker .speaker__name,#content #speakersGridFeatured > .speaker .speaker__name{margin-top:auto}
+/* Agenda on phones: more room between the "Four blocks exploring..." line and the theme cards (was about 12px). */
+@media (max-width:620px){
+  #content .agn-desc{margin-bottom:.6rem !important}
+  #content .program__blocks{margin-top:1rem !important}
+}
+/* Partners: the Become a Partner card fills the rest of its row instead of leaving an empty slot (laptop) or sitting alone (tablet). */
+@media (min-width:1081px){
+  #content #partnersGrid > .partner--cta:nth-child(4n+3){grid-column:span 2}
+  #content #partnersGrid > .partner--cta:nth-child(4n+2){grid-column:span 3}
+}
+@media (min-width:521px) and (max-width:1080px){
+  #content #partnersGrid > .partner--cta:nth-child(odd){grid-column:1 / -1}
+}
+/* Featured partner (Simply Bitcoin): the same 40px gap to the logos below as the site's other section gaps (was 22-25px). */
+#content .partners__grid.partners__grid--featured{margin-bottom:2.5rem}
+@media (max-width:720px){#content .partners__grid.partners__grid--featured{margin-bottom:2rem}}
+#content #partnersGrid + .speakers__footnote{margin-top:2.5rem}
+/* FAQ: the + / - toggle was navy on navy. Cream, slightly heavier, and inset from the end of the rule. */
+#content .faq__icon{margin-right:.35rem;width:20px;height:20px}
+#content .faq__icon::before,#content .faq__icon::after{background:rgba(244,236,224,.78) !important}
+#content .faq__icon::before{height:1.5px}
+#content .faq__icon::after{width:1.5px}
+#content .faq__q:hover .faq__icon::before,#content .faq__q:hover .faq__icon::after{background:var(--accent) !important}
+/* Hotel stat tiles: every label keeps two lines of room, so "Sq. Ft. Lapis Spa" wrapping no longer lifts its number above the others. */
+#content .vn2-stats--row .vn2-stat__label{min-height:2.8em}
+/* Hotel on phones: the Fontainebleau logo card runs the full width of the grid above it, not 13px narrower. */
+@media (max-width:720px){#content .vn2-brand .venue__brand-card{max-width:none}}

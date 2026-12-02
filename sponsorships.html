@@ -33,7 +33,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=324">
+<link rel="stylesheet" href="styles.css?v=325">
 
 <style>
 /* ================================================================
@@ -1025,6 +1025,23 @@ body{overflow-x:clip}
 .mobile-menu__cta{margin-top:.4rem !important;padding-top:.55rem !important;padding-bottom:.55rem !important}
 }
 </style>
+<style id="v325-spacing">
+/* v325: benefit cells. Icons line up across a row even when one title runs to three lines (tablet). */
+#content .sp-fact{align-content:start !important}
+/* Laptop: "Presented by" Billing ran to 2px from the cell dividers. Slightly smaller title type and padding give it about 8px each side. */
+@media(min-width:861px){
+  #content .sp-fact{padding-inline:.5rem !important}
+  #content .sp-fact strong{font-size:clamp(.74rem,.95vw,.88rem) !important;letter-spacing:-.005em}
+}
+/* Silver booth: "100 sq ft" filled its 42px square edge to edge. Two lines leave room around it. */
+#content .sp-booth--silver span{line-height:1.05;letter-spacing:.02em}
+/* Tablet: the floating next arrow covered the next card's text. It now sits at the right end of the "Swipe to compare" line above the cards. */
+@media(min-width:681px) and (max-width:1080px){
+  #content .sp-rail-next-wrap{top:0;bottom:auto;right:0;height:40px;padding-top:0;transform:translateY(calc(-100% - .45rem))}
+  #content .sp-rail-next{position:static}
+  #content .sp-swipe-hint{padding-right:52px;min-height:40px;display:flex !important;align-items:center;margin-top:-.6rem !important;margin-bottom:.45rem !important}
+}
+</style>
 </head>
 <body>
 
@@ -1295,7 +1312,7 @@ body{overflow-x:clip}
 
         <div class="sp-package__visual">
           <div class="sp-booth-scale" aria-label="10 foot by 10 foot expo booth, 100 square feet">
-            <div class="sp-booth sp-booth--silver"><span>100 sq ft</span></div>
+            <div class="sp-booth sp-booth--silver"><span>100<br>sq ft</span></div>
             <span class="sp-booth-label">10 × 10</span>
           </div>
           <div class="sp-booth-caption">
