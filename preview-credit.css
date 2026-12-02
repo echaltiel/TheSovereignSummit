@@ -6,16 +6,18 @@
   #content .side-event__sponsor:hover{background:none !important}
   #content .side-event__sponsor-label{display:block;line-height:1;white-space:nowrap}
   #content .side-event__sponsor-logo,#content .side-event__sponsor-name{margin:auto 0 !important}
-  #content .side-event__sponsor-logo{height:1.3rem !important;width:auto}
+  #content .side-event__sponsor-logo{height:1.6rem !important;width:auto}
   #content .side-event__sponsor-name{font-size:.78rem;letter-spacing:.2em;color:rgba(244,236,224,.55)}
   #content .side-event__view{right:0 !important;width:150px;justify-content:center;bottom:1rem !important}
 }
-/* Popup: same stacked, centred block beside the title; no divider */
-.sev-modal__pb{align-items:center !important;gap:.75rem !important;padding:0 .25rem 0 1rem !important;border-left:0 !important;min-width:9.5rem}
-.sev-modal__pb-logo{height:1.45rem !important}
-@media (max-width:479px){
-  .sev-modal__pb{min-width:0;padding:0 !important;gap:.6rem !important;align-items:center !important}
-  .sev-modal__pb-logo{height:1.05rem !important}
+/* Popup: one line, Presented by then a larger BitGo logo, centred in the space beside the title and pill */
+.sev-modal__head--pb{grid-template-columns:auto minmax(0,1fr) !important;column-gap:2rem !important}
+.sev-modal__pb{grid-column:2 !important;grid-row:2/4 !important;justify-self:center !important;align-self:center !important;flex-direction:row !important;align-items:center !important;gap:.95rem !important;padding:0 !important;margin:0 !important;border-left:0 !important;min-width:0 !important;font-size:.7rem !important;letter-spacing:.2em !important;color:rgba(244,236,224,.72) !important}
+.sev-modal__pb-logo{height:2rem !important}
+@media (max-width:620px){
+  .sev-modal__head--pb{grid-template-columns:minmax(0,1fr) !important}
+  .sev-modal__pb{grid-column:1 !important;grid-row:4 !important;justify-self:start !important;margin:.8rem 0 .1rem !important;gap:.75rem !important;font-size:.62rem !important}
+  .sev-modal__pb-logo{height:1.5rem !important}
 }
 /* Popup venue: name over address at every width */
 .sev-modal .side-event__venue{flex-direction:column !important;align-items:flex-start !important;gap:.3rem !important}
