@@ -6491,6 +6491,8 @@ body.menu-open{overflow:hidden}
 /* Homepage speaker rows: cards in a row share one height, so the name, title and company sit together at the bottom of each card
    instead of leaving the spare height as an empty band under the shortest ones. */
 #content #speakersGridTop > .speaker .speaker__name,#content #speakersGridFeatured > .speaker .speaker__name{margin-top:auto}
+/* v329: split that spare height above and below the text, so a long name elsewhere in the row does not open a gap under the photo */
+#content #speakersGridTop > .speaker .speaker__company,#content #speakersGridFeatured > .speaker .speaker__company{margin-bottom:auto !important}
 /* Agenda on phones: more room between the "Four blocks exploring..." line and the theme cards (was about 12px). */
 @media (max-width:620px){
   #content .agn-desc{margin-bottom:.6rem !important}
