@@ -1,9 +1,9 @@
 // Press pass and volunteer applications.
 // 1. Checks the fields and says plainly what is missing, next to each field.
 // 2. Sends a copy to /api/intake (Brevo) in the background. It never waits on Brevo.
-// 3. Submits the form to email exactly as before.
-// Add ?check=1 to the page address to run the whole flow without sending anything:
-// the form posts back to the same page instead of to email or Brevo.
+// 3. Sends the form to email through FormSubmit's AJAX endpoint, with a 20 second limit,
+//    and shows the thank-you or a clear error in place. The page never navigates away.
+// Add ?check=1 to the page address to run the whole flow without sending anything.
 (function () {
   var form = document.querySelector('form[data-intake]');
   if (!form) return;
@@ -113,20 +113,50 @@
       } catch (err) {}
     }
 
-    // Email gets each checkbox group as one line, e.g. "Thu Feb 4, Sat Feb 6".
+    // Email: send in the background and wait for FormSubmit's answer, at most 20 seconds.
+    // The page never navigates, so it always ends in the thank-you or a clear message.
+    var mail = {};
     Object.keys(data).forEach(function (k) {
-      if (!Array.isArray(data[k])) return;
-      Array.prototype.forEach.call(form.querySelectorAll('input[type=checkbox][name="' + k + '"]'), function (c) { c.disabled = true; });
-      var h = document.createElement('input'); h.type = 'hidden'; h.name = k; h.value = data[k].join(', ');
-      form.appendChild(h);
+      if (k === 'kind' || k === '_next') return;
+      mail[k] = Array.isArray(data[k]) ? data[k].join(', ') : data[k];
     });
+    mail._captcha = 'false';
 
-    if (check) {
-      form.action = location.pathname;
-      form.method = 'get';
-      var c = document.createElement('input'); c.type = 'hidden'; c.name = 'checked'; c.value = '1';
-      form.appendChild(c);
+    function done() {
+      form.classList.add('is-sent');
+      if (thanks) {
+        thanks.hidden = false;
+        thanks.setAttribute('tabindex', '-1');
+        try { thanks.focus({ preventScroll: true }); } catch (err) {}
+        thanks.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      }
     }
-    setTimeout(function () { HTMLFormElement.prototype.submit.call(form); }, 60);
+    function failed() {
+      delete form.dataset.sending;
+      if (btn) { btn.disabled = false; btn.innerHTML = btnHTML; }
+      note.textContent = 'We could not confirm this was sent. Please try again in a minute, or email info@thesovereignsummit.com.';
+      note.hidden = false;
+    }
+
+    if (check) { setTimeout(done, 600); return; }
+
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); failed(); timer = null; }, 20000);
+    fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(mail),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status);
+      });
+    }).then(function () {
+      if (timer === null) return;
+      clearTimeout(timer); done();
+    }).catch(function () {
+      if (timer === null) return;
+      clearTimeout(timer); timer = null; failed();
+    });
   });
 })();
