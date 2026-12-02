@@ -6579,3 +6579,10 @@ body.menu-open{overflow:hidden}
 #content .inq-form__opts label:has(input:checked){border-color:var(--gold)}
 #content .inq-form__opts input{width:1rem;height:1rem;margin:0;accent-color:var(--accent,#FF6941)}
 #content .press.volunteer .press-intro{margin-bottom:2rem}
+/* v335: application forms, plain inline messages and a sent state */
+#content .inq-form__field.is-invalid input,#content .inq-form__field.is-invalid select,#content .inq-form__field.is-invalid textarea{border-color:#FF8A6B}
+#content .inq-form__err{font-family:var(--fb);font-style:normal;font-size:.9rem;line-height:1.3;color:#FF9C80}
+#content .inq-form__note{margin:-.4rem 0 0;font-family:var(--fb);font-size:.95rem;color:#FF9C80}
+#content .inq-form__submit:disabled{opacity:.75;cursor:progress}
+#content .inq-form.is-sent > :not(.inq-form__thanks){display:none !important}
+#content .inq-form.is-sent .inq-form__thanks{padding:1.4rem 1.5rem;border:1px solid rgba(232,196,106,.45);border-radius:12px;background:rgba(232,196,106,.06)}

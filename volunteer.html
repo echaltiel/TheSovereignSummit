@@ -39,7 +39,7 @@
 <link rel="preconnect" href="https://api.coingecko.com" crossorigin>
 <link rel="preconnect" href="https://api.fiscaldata.treasury.gov" crossorigin>
 <link rel="preconnect" href="https://api.eia.gov" crossorigin>
-<link rel="stylesheet" href="styles.css?v=334">
+<link rel="stylesheet" href="styles.css?v=335">
 <style>#content{padding-top:calc(var(--header-h) + clamp(1rem,2.5vw,2rem))}</style>
 <style id="menu-compact">
 .mobile-menu__link{padding-top:clamp(.4rem,.95vh,1rem) !important;padding-bottom:clamp(.4rem,.95vh,1rem) !important;font-size:clamp(.88rem,2.2vh,1.05rem) !important}
@@ -158,7 +158,7 @@
     <h3 class="press-apply__title" id="volunteer-apply">Volunteer application</h3>
     <form class="inq-form" data-intake="volunteer" action="https://formsubmit.co/info@thesovereignsummit.com" method="POST">
       <input type="hidden" name="_subject" value="New volunteer application - thesovereignsummit.com">
-      <input type="hidden" name="_next" value="https://thesovereignsummit.com/volunteer?sent=1">
+      <input type="hidden" name="_next" value="https://thesovereignsummit.com/volunteer?sent=1#volunteer-apply">
       <input type="text" name="_honey" style="display:none">
       <div class="inq-form__row">
         <label class="inq-form__field"><span>Name</span><input type="text" name="name" required autocomplete="name"></label>
@@ -195,14 +195,7 @@
     </form>
   </div>
 </section>
-<script src="js/intake.js?v=1" defer></script>
-<script>
-if (new URLSearchParams(location.search).get('sent') === '1') {
-  var f = document.querySelector('.inq-form');
-  var t = document.getElementById('inqThanks');
-  if (f && t) { Array.prototype.forEach.call(f.elements, function(el){ el.disabled = true; }); t.hidden = false; }
-}
-</script>
+<script src="js/intake.js?v=2" defer></script>
 <footer class="footer">
   <div class="container">
     <div class="footer__top footer__top--3col" id="subscribe">
