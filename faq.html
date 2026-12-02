@@ -363,6 +363,11 @@
 (function(){
   var DONE='tss_news_done', SNOOZE='tss_news_session';
   function sendEmail(email){
+    // Copy to info@ through FormSubmit, in the background; never blocks the signup.
+    try{ fetch('https://formsubmit.co/ajax/info@thesovereignsummit.com',{method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({_subject:'New newsletter signup - thesovereignsummit.com',_captcha:'false',email:email,page:location.pathname})
+    }).catch(function(){}); }catch(err){}
     return fetch('/api/subscribe',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
