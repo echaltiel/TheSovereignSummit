@@ -6386,9 +6386,10 @@ body.menu-open{overflow:hidden}
 .nav--pb .nav__brandset{position:relative;top:calc(var(--sh) * -.0406)}
 @media (min-width:1281px){.nav--pb .nav__brandset{--sh:clamp(70px,calc(70px + (100vw - 1281px) * .0625),80px)}}
 @media (max-width:600px){.nav--pb .nav__brandset{--sh:min(57px,14.5vw)}}
-/* v321: on inner-page phones the lockup still measured about 1.7px lower than centred (16 above, 14 below at 500 wide),
-   so it goes up 1px more there; homepage phones keep the plain lift (index.html), which measured 6 and 6. */
-@media (max-width:600px){.nav--pb .nav__brandset{top:calc(var(--sh) * -.0406 - 1px)}}
+/* v322: on phones the browser's whole-pixel rounding left the lockup about 1px low when the mark is at its full 57px
+   (16 above, 14 below, live at 500 wide, inner pages and tall homepage alike) and on centre at 50px (6 and 6). The extra
+   lift runs from 0 at a 50px mark to 1px at 57px. */
+@media (max-width:600px){.nav--pb .nav__brandset{top:calc(var(--sh) * -.0406 - clamp(0px, (var(--sh) - 50px) / 7, 1px))}}
 /* Header (v317), all pages: the homepage lockup (undated mark, Presented by BitGo centred under it), plus one
    line in Jost capitals, coral venue then cream dates, centred over the menu. At 1280 and below, where the menu is
    behind the toggle, the line moves to the top of the open menu, place above dates. */
