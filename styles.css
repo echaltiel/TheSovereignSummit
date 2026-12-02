@@ -6522,12 +6522,9 @@ body.menu-open{overflow:hidden}
 @media (min-width:1081px){
   #content #partnersGrid > .partner--cta:nth-child(4n+3) .partner__portrait{aspect-ratio:4.27/1 !important}
   #content #partnersGrid > .partner--cta:nth-child(4n+2) .partner__portrait{aspect-ratio:6.44/1 !important}
-  #content #partnersGrid > .partner--cta:is(:nth-child(4n+2),:nth-child(4n+3)) .partner__portrait{display:flex !important;align-items:center;justify-content:center}
-  #content #partnersGrid > .partner--cta:is(:nth-child(4n+2),:nth-child(4n+3)) .partner__portrait picture{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
-  #content #partnersGrid > .partner--cta:is(:nth-child(4n+2),:nth-child(4n+3)) .partner__photo{width:auto !important;max-width:92%;height:70% !important;object-fit:contain;padding:0 !important}
+  #content #partnersGrid > .partner--cta:is(:nth-child(4n+2),:nth-child(4n+3)) .partner__photo{inset:0;width:100% !important;height:100% !important;object-fit:contain;padding:1.4rem 1rem !important;box-sizing:border-box}
 }
 @media (min-width:521px) and (max-width:1080px){
-  #content #partnersGrid > .partner--cta:nth-child(odd) .partner__portrait{aspect-ratio:4.27/1 !important;display:flex !important;align-items:center;justify-content:center}
-  #content #partnersGrid > .partner--cta:nth-child(odd) .partner__portrait picture{display:flex;align-items:center;justify-content:center;width:100%;height:100%}
-  #content #partnersGrid > .partner--cta:nth-child(odd) .partner__photo{width:auto !important;max-width:92%;height:70% !important;object-fit:contain;padding:0 !important}
+  #content #partnersGrid > .partner--cta:nth-child(odd) .partner__portrait{aspect-ratio:4.27/1 !important}
+  #content #partnersGrid > .partner--cta:nth-child(odd) .partner__photo{inset:0;width:100% !important;height:100% !important;object-fit:contain;padding:1.4rem 1rem !important;box-sizing:border-box}
 }
