@@ -12,8 +12,8 @@
 }
 /* Popup: one line, Presented by then a larger BitGo logo, centred in the space beside the title and pill */
 .sev-modal__head--pb{grid-template-columns:auto minmax(0,1fr) !important;column-gap:2rem !important}
-.sev-modal__pb{grid-column:2 !important;grid-row:2/4 !important;justify-self:center !important;align-self:center !important;flex-direction:row !important;align-items:center !important;gap:.95rem !important;padding:0 !important;margin:0 !important;border-left:0 !important;min-width:0 !important;font-size:.7rem !important;letter-spacing:.2em !important;color:rgba(244,236,224,.72) !important}
-.sev-modal__pb-logo{height:2rem !important}
+.sev-modal__pb{grid-column:2 !important;grid-row:2/4 !important;justify-self:center !important;align-self:center !important;flex-direction:row !important;align-items:center !important;gap:1rem !important;padding:0 !important;margin:0 !important;border-left:0 !important;min-width:0 !important;font-size:.78rem !important;letter-spacing:.2em !important;color:rgba(244,236,224,.72) !important}
+.sev-modal__pb-logo{height:2.4rem !important}
 @media (max-width:620px){
   .sev-modal__head--pb{grid-template-columns:minmax(0,1fr) !important}
   .sev-modal__pb{grid-column:1 !important;grid-row:4 !important;justify-self:start !important;margin:.8rem 0 .1rem !important;gap:.75rem !important;font-size:.62rem !important}
