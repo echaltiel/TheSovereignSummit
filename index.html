@@ -457,7 +457,7 @@
   .fold8:has(.price-clock){--k:70px;--h-clock:calc(var(--g-btn) + var(--h-cbox));--lab-at:600px;--h-clock-min:calc(6px + 3.4rem)}
 }
 
-/* ---- v341: hero buttons bigger (Dec 3: about 35% bigger on laptop, 28% on phone; the laptop font is also capped by
+/* ---- v341: hero buttons bigger (Dec 3: about 20% bigger than before on laptop, 14% on phone, after a step at 35/28% read too big; the laptop font is also capped by
    the column so both buttons keep one row), and the spare height shared around them. "On stage" is now "On the agenda". ----
    The headline block keeps its place at the top; whatever height is spare
    below the faces is split evenly above and below the button row. --c-top is
@@ -465,21 +465,21 @@
    Not in the short-and-wide layout, which keeps its compact block. */
 .fold8{--c-top:var(--c-pt)}
 @media (max-width:600px),(max-width:699.98px) and (min-height:575px){
-  .fold8{--c-top:var(--sec-pt);--h-btn:max(2.75rem,min(4.5rem,calc(var(--u) * 72)))}
+  .fold8{--c-top:var(--sec-pt);--h-btn:max(2.75rem,min(4rem,calc(var(--u) * 64)))}
 }
 @media (max-width:600px){
   .fold8{
-    --h-btn2:max(2.625rem,min(4.15rem,calc(var(--u) * 67)));
-    --f-btn:min(6.2vw,calc((var(--col) - 2 * var(--px-btn) - 16px) / 11.8),max(1rem,min(1.6rem,calc(var(--u) * 25.6))));
-    --f-btn2:min(5.6vw,calc((var(--col) - 2 * var(--px-btn2) - 16px) / 12.9),max(.94rem,min(1.44rem,calc(var(--u) * 23))));
+    --h-btn2:max(2.625rem,min(3.7rem,calc(var(--u) * 59)));
+    --f-btn:min(5.8vw,calc((var(--col) - 2 * var(--px-btn) - 16px) / 11.8),max(1rem,min(1.425rem,calc(var(--u) * 22.8))));
+    --f-btn2:min(5.2vw,calc((var(--col) - 2 * var(--px-btn2) - 16px) / 12.9),max(.94rem,min(1.28rem,calc(var(--u) * 20.5))));
   }
 }
 @media (min-width:700px) and (min-height:575px){
   .fold8{
-    --h-btn:max(3.25rem,min(7.1rem,calc(var(--u) * 135)));
-    --f-btn:min(2.6vw,calc((var(--col) - 2 * var(--px-btn) - 2 * var(--px-btn2) - 52px) / 23.5),max(1.2rem,min(2.25rem,calc(var(--u) * 44))));
-    --px-btn:max(32px,min(80px,calc(var(--u) * 84)));
-    --px-btn2:max(26px,min(62px,calc(var(--u) * 65)));
+    --h-btn:max(3.25rem,min(6.3rem,calc(var(--u) * 120)));
+    --f-btn:min(2.6vw,calc((var(--col) - 2 * var(--px-btn) - 2 * var(--px-btn2) - 52px) / 23.5),max(1.2rem,min(2rem,calc(var(--u) * 39.6))));
+    --px-btn:max(32px,min(72px,calc(var(--u) * 74)));
+    --px-btn2:max(26px,min(55px,calc(var(--u) * 58)));
   }
 }
 @media (min-width:700px) and (max-width:1023.98px) and (min-height:575px){
