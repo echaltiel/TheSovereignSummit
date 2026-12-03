@@ -457,28 +457,29 @@
   .fold8:has(.price-clock){--k:70px;--h-clock:calc(var(--g-btn) + var(--h-cbox));--lab-at:600px;--h-clock-min:calc(6px + 3.4rem)}
 }
 
-/* ---- v341: hero buttons bigger, and centred in the space between the speaker faces and "On stage" ----
+/* ---- v341: hero buttons bigger (Dec 3: about 35% bigger on laptop, 28% on phone; the laptop font is also capped by
+   the column so both buttons keep one row), and the spare height shared around them. "On stage" is now "On the agenda". ----
    The headline block keeps its place at the top; whatever height is spare
    below the faces is split evenly above and below the button row. --c-top is
    the space above the "On stage" label, so the gap under the buttons counts it.
    Not in the short-and-wide layout, which keeps its compact block. */
 .fold8{--c-top:var(--c-pt)}
 @media (max-width:600px),(max-width:699.98px) and (min-height:575px){
-  .fold8{--c-top:var(--sec-pt);--h-btn:max(2.75rem,min(3.5rem,calc(var(--u) * 56)))}
+  .fold8{--c-top:var(--sec-pt);--h-btn:max(2.75rem,min(4.5rem,calc(var(--u) * 72)))}
 }
 @media (max-width:600px){
   .fold8{
-    --h-btn2:max(2.625rem,min(3.25rem,calc(var(--u) * 52)));
-    --f-btn:min(5.3vw,max(1rem,min(1.25rem,calc(var(--u) * 20))));
-    --f-btn2:min(4.6vw,max(.94rem,min(1.125rem,calc(var(--u) * 18))));
+    --h-btn2:max(2.625rem,min(4.15rem,calc(var(--u) * 67)));
+    --f-btn:min(6.2vw,calc((var(--col) - 2 * var(--px-btn) - 16px) / 11.8),max(1rem,min(1.6rem,calc(var(--u) * 25.6))));
+    --f-btn2:min(5.6vw,calc((var(--col) - 2 * var(--px-btn2) - 16px) / 12.9),max(.94rem,min(1.44rem,calc(var(--u) * 23))));
   }
 }
 @media (min-width:700px) and (min-height:575px){
   .fold8{
-    --h-btn:max(3.25rem,min(5.25rem,calc(var(--u) * 100)));
-    --f-btn:min(2.6vw,max(1.2rem,min(1.65rem,calc(var(--u) * 33))));
-    --px-btn:max(32px,min(60px,calc(var(--u) * 62)));
-    --px-btn2:max(26px,min(46px,calc(var(--u) * 48)));
+    --h-btn:max(3.25rem,min(7.1rem,calc(var(--u) * 135)));
+    --f-btn:min(2.6vw,calc((var(--col) - 2 * var(--px-btn) - 2 * var(--px-btn2) - 52px) / 23.5),max(1.2rem,min(2.25rem,calc(var(--u) * 44))));
+    --px-btn:max(32px,min(80px,calc(var(--u) * 84)));
+    --px-btn2:max(26px,min(62px,calc(var(--u) * 65)));
   }
 }
 @media (min-width:700px) and (max-width:1023.98px) and (min-height:575px){
@@ -498,10 +499,12 @@
      (above the buttons, above the row, below the row), so the two gaps match. The fixed gaps are the same as before the
      swap (never more content). --fon is 0 when the row is hidden, which restores the old gap above the buttons. */
   .h8 .hero__ctas{margin:auto 0 0 !important;padding-top:max(0px,calc(var(--g-ctas) - min(calc(var(--g-ctas) - var(--g-faces) + 6px),var(--fon))));padding-bottom:max(0px,calc(min(var(--g-faces),var(--fon)) - min(6px,var(--fon))))}
-  .h8__faces{margin-top:auto;position:relative;top:calc(-1 * min(var(--fup,0px),var(--fon)))}
+  /* Dec 3: the speaker row sits just above the "On the agenda" label. order:1 moves the ::after spacer above the row,
+     so the spare height goes one share above the buttons and two between the buttons and the row, none below it. */
+  .h8__faces{order:1;margin-top:auto;position:relative;top:calc(-1 * min(var(--fup,0px),var(--fon)))}
 }
 @media (max-width:600px),(max-width:699.98px) and (min-height:575px){
-  .h8__in{--fon:var(--f8-fon,0px);--fup:5px} /* phone: the row's 6px tap padding outweighs the subhead's line box; lift it so its two gaps match */
+  .h8__in{--fon:var(--f8-fon,0px);--fup:0px} /* phone: no lift now the row sits on its own above the label (was 5px) */
 }
 
 /* ---- Short and wide: over 600px wide, 574px tall or less ----
@@ -782,7 +785,7 @@
 
 <section class="f8" aria-labelledby="f8Title">
   <div class="wrap">
-    <h2 class="f8__eyebrow" id="f8Title">On stage</h2>
+    <h2 class="f8__eyebrow" id="f8Title">On the agenda</h2>
     <div class="f8__grid">
       <figure class="f8__card f8__card--money">
         <h3 class="f8__t">Money</h3>
