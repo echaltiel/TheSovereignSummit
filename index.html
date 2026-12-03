@@ -500,8 +500,11 @@
      swap (never more content). --fon is 0 when the row is hidden, which restores the old gap above the buttons. */
   .h8 .hero__ctas{margin:auto 0 0 !important;padding-top:max(0px,calc(var(--g-ctas) - min(calc(var(--g-ctas) - var(--g-faces) + 6px),var(--fon))));padding-bottom:max(0px,calc(min(var(--g-faces),var(--fon)) - min(6px,var(--fon))))}
   /* Dec 3: the speaker row sits just above the "On the agenda" label. order:1 moves the ::after spacer above the row,
-     so the spare height goes one share above the buttons and two between the buttons and the row, none below it. */
-  .h8__faces{order:1;margin-top:auto;position:relative;top:calc(-1 * min(var(--fup,0px),var(--fon)))}
+     so the spare height splits evenly above and below the buttons (one share each), none under the row. The buttons
+     drop their bottom padding so the row's own gap (--g-faces) is the only fixed space under them, matching the one
+     above. */
+  .h8 .hero__ctas{padding-bottom:0}
+  .h8__faces{order:1;position:relative;top:calc(-1 * min(var(--fup,0px),var(--fon)))}
 }
 @media (max-width:600px),(max-width:699.98px) and (min-height:575px){
   .h8__in{--fon:var(--f8-fon,0px);--fup:0px} /* phone: no lift now the row sits on its own above the label (was 5px) */
