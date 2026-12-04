@@ -39,7 +39,7 @@
 <link rel="preconnect" href="https://api.coingecko.com" crossorigin>
 <link rel="preconnect" href="https://api.fiscaldata.treasury.gov" crossorigin>
 <link rel="preconnect" href="https://api.eia.gov" crossorigin>
-<link rel="stylesheet" href="styles.css?v=342">
+<link rel="stylesheet" href="styles.css?v=343">
 <script>if(location.hash==='#leadership')location.replace('/team#leadership');</script>
 <style>
 /* Homepage hero, Oct 2026 redesign: photo hero, the four "On stage" pillars,
@@ -828,13 +828,11 @@
     <header class="sec-hd">
       <h2 class="sec-hd__num trailer__hd">What to Expect</h2>
     </header>
-    <div class="trailer__frame">
-      <video class="trailer__video" poster="images/trailer-poster.webp" preload="none" playsinline width="1112" height="834">
-        <source src="video/trailer.mp4" type="video/mp4">
-      </video>
-      <button class="trailer__play" type="button" aria-label="Play the trailer, 38 seconds">
+    <div class="trailer__frame" data-yt="ecqaK4AKkTk">
+      <img class="trailer__video" src="images/trailer-poster.webp" alt="" width="1112" height="834" loading="lazy" decoding="async">
+      <button class="trailer__play" type="button" aria-label="Play the trailer">
         <span class="trailer__play-btn"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-        <span class="trailer__play-label">Watch the trailer <i>0:38</i></span>
+        <span class="trailer__play-label">Watch the trailer</span>
       </button>
     </div>
   </div>
@@ -842,16 +840,34 @@
 <script>
 (function(){
   var f=document.querySelector('.trailer__frame'); if(!f) return;
-  var v=f.querySelector('video'), b=f.querySelector('.trailer__play');
+  var id=f.getAttribute('data-yt'), b=f.querySelector('.trailer__play'), started=false;
+  function loadApi(){
+    if(window.YT||document.getElementById('yt-api')) return;
+    var s=document.createElement('script'); s.id='yt-api'; s.src='https://www.youtube.com/iframe_api'; s.async=true;
+    document.head.appendChild(s);
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ loadApi(); io.disconnect(); } },{rootMargin:'600px 0px'});
+    io.observe(f);
+  }
+  b.addEventListener('pointerenter',loadApi,{once:true});
   b.addEventListener('click',function(){
-    var c=navigator.connection||{};
-    var small=window.matchMedia('(max-width:820px)').matches||c.saveData||/(^|-)[23]g$/.test(c.effectiveType||'');
-    var src=small?'video/trailer-sm.mp4':'video/trailer.mp4';
-    if(v.getAttribute('src')!==src){v.setAttribute('src',src);}
-    f.classList.add('is-playing'); v.controls=true;
-    var p=v.play(); if(p&&p.catch){p.catch(function(){});}
+    if(started) return; started=true;
+    var box=document.createElement('div'); box.className='trailer__player'; f.appendChild(box);
+    f.classList.add('is-playing');
+    if(window.YT&&YT.Player){
+      new YT.Player(box,{videoId:id,host:'https://www.youtube.com',
+        playerVars:{autoplay:1,playsinline:1,rel:0,modestbranding:1},
+        events:{onReady:function(ev){ev.target.playVideo();}}});
+    }else{
+      var i=document.createElement('iframe');
+      i.src='https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';
+      i.title='The Sovereign Summit 2027: Official Trailer';
+      i.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      i.referrerPolicy='strict-origin-when-cross-origin'; i.allowFullscreen=true;
+      box.appendChild(i);
+    }
   });
-  v.addEventListener('ended',function(){f.classList.remove('is-playing'); v.controls=false; v.load();});
 })();
 </script>
 <section class="speakers">
