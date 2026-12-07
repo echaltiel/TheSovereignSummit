@@ -6372,6 +6372,8 @@ body.menu-open{overflow:hidden}
 
 /* v308 */
 #content .footer__x + .footer__x{margin-left:1.1rem}
+/* v344 (Dec 5): five social icons (X, Instagram, LinkedIn, YouTube, Nostr) stay on one line in the phone footer column */
+@media (max-width:640px){#content .footer__x + .footer__x{margin-left:.7rem}}
 
 /* BitGo presenting-sponsor credit (Platinum), homepage only. The undated
    Summit logo with the one-line credit (images/presented-by-bitgo.svg) under
