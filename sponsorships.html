@@ -1012,9 +1012,40 @@ body{overflow-x:clip}
 }
 @keyframes sp-rail-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
 @media(prefers-reduced-motion:reduce){#content .sp-rail-next{animation:none}}
-/* Taken activation: stays listed but can no longer be selected */
-#content .sp-activation--taken{opacity:.5;cursor:default;pointer-events:none}
-#content .sp-activation--taken .sp-activation__price{color:var(--sp-muted);text-transform:uppercase;letter-spacing:.12em}
+/* Sold activation: coral price, a tilted SOLD stamp under it, and the row cannot be selected */
+#content .sp-activation--sold{align-items:start;opacity:1;cursor:default;pointer-events:none;border-color:rgba(232,196,106,.38);background:linear-gradient(180deg,rgba(232,196,106,.07),rgba(255,255,255,.02))}
+#content .sp-activation--sold:hover{transform:none;border-color:rgba(232,196,106,.38);background:linear-gradient(180deg,rgba(232,196,106,.07),rgba(255,255,255,.02))}
+#content .sp-activation--sold .sp-activation__icon{margin-top:.06rem}
+#content .sp-activation--sold .sp-activation__price{display:flex;flex-direction:column;align-items:flex-end;gap:0;color:var(--sp-orange);text-transform:none;letter-spacing:.01em}
+#content .sp-activation__amount{font:inherit;color:inherit;line-height:1;letter-spacing:.01em}
+/* Padding holds the rotated corners so the stamp stays under the price and inside the row */
+#content .sp-activation__sold-wrap{display:flex;justify-content:flex-end;padding:.95rem .2rem .55rem .35rem;margin-top:.02rem}
+#content .sp-activation__sold{display:inline-flex;align-items:center;justify-content:center;padding:.3rem .4rem .24rem .58rem;border:2px solid var(--sp-gold);border-radius:2px;box-shadow:inset 0 0 0 1px rgba(232,196,106,.8);background:transparent;font-family:var(--fm);font-size:1.12rem;font-weight:700;line-height:1;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;color:var(--sp-gold);transform:rotate(-11deg)}
+#content .sp-activation__sponsor{display:flex;align-items:center;gap:.4rem;min-width:0;margin-top:.38rem}
+#content .sp-activation__sponsor-label{flex:none;font-family:var(--fm);font-size:.58rem;font-weight:700;line-height:1;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap;color:rgba(244,236,224,.66)}
+#content .sp-activation__sponsor img{display:block;width:auto;height:1.5rem;max-width:100%;min-width:0;flex:0 1 auto;object-fit:contain;object-position:left center}
+/* Narrowest three-column cards: a slightly tighter stamp so the title stays one line and the logo is not clipped */
+@media(min-width:1161px) and (max-width:1239px){
+  #content .sp-activation__sold{font-size:.92rem;letter-spacing:.14em;padding:.24rem .28rem .18rem .46rem}
+  #content .sp-activation__sold-wrap{padding:.78rem .08rem .42rem .1rem}
+}
+@media(max-width:1160px){
+  #content .sp-activation__sponsor img{height:1.7rem;max-height:1.7rem}
+}
+@media(max-width:680px){
+  /* Stamp is centered in the card and inset from the right, so it does not add height */
+  #content .sp-activation--sold{position:relative}
+  #content .sp-activation--sold .sp-activation__price{flex-direction:row;align-items:center;width:100%;margin-top:.22rem}
+  #content .sp-activation__sold{font-size:.96rem;letter-spacing:.15em;padding:.2rem .28rem .16rem .46rem}
+  #content .sp-activation__sold-wrap{position:absolute;right:calc(.72rem + 8px);top:50%;bottom:auto;justify-content:flex-end;margin:0;padding:0;transform:translateY(-50%)}
+  #content .sp-activation__sponsor{margin-top:.42rem}
+  #content .sp-activation__sponsor img{height:1.45rem}
+}
+/* 360-wide phones: a step smaller, and only 4px of extra inset so it stays clear of BitGo */
+@media(max-width:369px){
+  #content .sp-activation__sold{font-size:.84rem;letter-spacing:.12em;padding:.16rem .22rem .12rem .36rem}
+  #content .sp-activation__sold-wrap{right:calc(.72rem + 4px)}
+}
 </style>
 <style id="menu-compact">
 .mobile-menu__link{padding-top:clamp(.4rem,.95vh,1rem) !important;padding-bottom:clamp(.4rem,.95vh,1rem) !important;font-size:clamp(.88rem,2.2vh,1.05rem) !important}
@@ -1426,12 +1457,12 @@ body{overflow-x:clip}
             <span class="sp-activation__body"><strong>VIP Oceanfront Soiree</strong><small>Friday evening</small></span>
             <span class="sp-activation__price">$15,000</span>
           </a>
-          <div class="sp-activation sp-activation--taken" aria-label="VIP Welcome Reception, taken">
+          <div class="sp-activation sp-activation--sold">
             <span class="sp-activation__icon sp-activation__icon--gold">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0L7 3Z"/><path d="M12 14v7"/><path d="M8 21h8"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0L7 3Z"/><path d="M12 14v7"/><path d="M8 21h8"/></svg>
             </span>
-            <span class="sp-activation__body"><strong>VIP Welcome Reception</strong><small>Thursday evening</small></span>
-            <span class="sp-activation__price">Taken</span>
+            <span class="sp-activation__body"><strong>VIP Welcome Reception</strong><small>Thursday evening</small><span class="sp-activation__sponsor"><span class="sp-activation__sponsor-label">Sponsored by</span><img src="images/sponsors/bitgo.svg" alt="BitGo" width="2832" height="961" decoding="async"></span></span>
+            <span class="sp-activation__price"><span class="sp-activation__amount">$20,000</span><span class="sp-activation__sold-wrap"><span class="sp-activation__sold">Sold</span></span></span>
           </div>
           <a class="sp-activation sp-select" href="#inquire" data-interest="Featured Partnership Only" data-item="Bitcoin Fundamentals: $7,500">
             <span class="sp-activation__icon sp-activation__icon--gold">
