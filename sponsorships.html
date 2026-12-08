@@ -1037,14 +1037,14 @@ body{overflow-x:clip}
   #content .sp-activation--sold{position:relative}
   #content .sp-activation--sold .sp-activation__price{flex-direction:row;align-items:center;width:100%;margin-top:.22rem}
   #content .sp-activation__sold{font-size:.96rem;letter-spacing:.15em;padding:.2rem .28rem .16rem .46rem}
-  #content .sp-activation__sold-wrap{position:absolute;right:calc(.72rem + 16px);top:50%;bottom:auto;justify-content:flex-end;margin:0;padding:0;transform:translateY(-50%)}
+  #content .sp-activation__sold-wrap{position:absolute;right:calc(.72rem + 8px);top:50%;bottom:auto;justify-content:flex-end;margin:0;padding:0;transform:translateY(-50%)}
   #content .sp-activation__sponsor{margin-top:.42rem}
   #content .sp-activation__sponsor img{height:1.45rem}
 }
-/* 360-wide phones: the centered stamp would cover BitGo, so it is a step smaller and 8px less inset */
+/* 360-wide phones: a step smaller, and only 4px of extra inset so it stays clear of BitGo */
 @media(max-width:369px){
   #content .sp-activation__sold{font-size:.84rem;letter-spacing:.12em;padding:.16rem .22rem .12rem .36rem}
-  #content .sp-activation__sold-wrap{right:calc(.72rem + 8px)}
+  #content .sp-activation__sold-wrap{right:calc(.72rem + 4px)}
 }
 </style>
 <style id="menu-compact">
