@@ -1033,10 +1033,12 @@ body{overflow-x:clip}
   #content .sp-activation__sponsor img{height:1.7rem;max-height:1.7rem}
 }
 @media(max-width:680px){
-  /* Stamp shares the price line at the right edge, so it does not add a row of height */
+  /* Stamp shares the price line at the right edge, so it does not add a row of height.
+     Slightly smaller and raised so the tilted corner clears the card border. */
   #content .sp-activation--sold{position:relative}
   #content .sp-activation--sold .sp-activation__price{flex-direction:row;align-items:center;width:100%;margin-top:.22rem}
-  #content .sp-activation__sold-wrap{position:absolute;right:.42rem;bottom:.28rem;justify-content:flex-end;margin:0;padding:.2rem 0 .12rem}
+  #content .sp-activation__sold{font-size:.96rem;letter-spacing:.15em;padding:.2rem .28rem .16rem .46rem}
+  #content .sp-activation__sold-wrap{position:absolute;right:.72rem;bottom:1rem;justify-content:flex-end;margin:0;padding:0}
   #content .sp-activation__sponsor{margin-top:.42rem}
   #content .sp-activation__sponsor img{height:1.45rem}
 }
