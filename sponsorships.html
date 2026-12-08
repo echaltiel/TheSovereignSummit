@@ -1020,7 +1020,7 @@ body{overflow-x:clip}
 #content .sp-activation__amount{font:inherit;color:inherit;line-height:1;letter-spacing:.01em}
 /* Padding holds the rotated corners so the stamp stays under the price and inside the row */
 #content .sp-activation__sold-wrap{display:flex;justify-content:flex-end;padding:.95rem .2rem .55rem .35rem;margin-top:.02rem}
-#content .sp-activation__sold{display:inline-flex;align-items:center;justify-content:center;padding:.3rem .4rem .24rem .58rem;border:2px solid var(--sp-gold);border-radius:2px;box-shadow:inset 0 0 0 1px rgba(232,196,106,.8);background:rgba(0,18,39,.62);font-family:var(--fm);font-size:1.12rem;font-weight:700;line-height:1;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;color:var(--sp-orange);transform:rotate(-11deg)}
+#content .sp-activation__sold{display:inline-flex;align-items:center;justify-content:center;padding:.3rem .4rem .24rem .58rem;border:2px solid var(--sp-gold);border-radius:2px;box-shadow:inset 0 0 0 1px rgba(232,196,106,.8);background:transparent;font-family:var(--fm);font-size:1.12rem;font-weight:700;line-height:1;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;color:var(--sp-gold);transform:rotate(-11deg)}
 #content .sp-activation__sponsor{display:flex;align-items:center;gap:.4rem;min-width:0;margin-top:.38rem}
 #content .sp-activation__sponsor-label{flex:none;font-family:var(--fm);font-size:.58rem;font-weight:700;line-height:1;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap;color:rgba(244,236,224,.66)}
 #content .sp-activation__sponsor img{display:block;width:auto;height:1.5rem;max-width:100%;min-width:0;flex:0 1 auto;object-fit:contain;object-position:left center}
@@ -1033,8 +1033,10 @@ body{overflow-x:clip}
   #content .sp-activation__sponsor img{height:1.7rem;max-height:1.7rem}
 }
 @media(max-width:680px){
-  #content .sp-activation--sold .sp-activation__price{align-items:flex-start;margin-top:.28rem}
-  #content .sp-activation__sold-wrap{justify-content:flex-start;padding:1rem .4rem .45rem .2rem}
+  /* Stamp shares the price line at the right edge, so it does not add a row of height */
+  #content .sp-activation--sold{position:relative}
+  #content .sp-activation--sold .sp-activation__price{flex-direction:row;align-items:center;width:100%;margin-top:.22rem}
+  #content .sp-activation__sold-wrap{position:absolute;right:.42rem;bottom:.28rem;justify-content:flex-end;margin:0;padding:.2rem 0 .12rem}
   #content .sp-activation__sponsor{margin-top:.42rem}
   #content .sp-activation__sponsor img{height:1.45rem}
 }
