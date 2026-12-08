@@ -1012,22 +1012,29 @@ body{overflow-x:clip}
 }
 @keyframes sp-rail-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
 @media(prefers-reduced-motion:reduce){#content .sp-rail-next{animation:none}}
-/* Sold activation: price stays readable, a SOLD badge sits with it, and the row cannot be selected */
+/* Sold activation: coral price, a tilted SOLD stamp under it, and the row cannot be selected */
 #content .sp-activation--sold{align-items:start;opacity:1;cursor:default;pointer-events:none;border-color:rgba(232,196,106,.38);background:linear-gradient(180deg,rgba(232,196,106,.07),rgba(255,255,255,.02))}
 #content .sp-activation--sold:hover{transform:none;border-color:rgba(232,196,106,.38);background:linear-gradient(180deg,rgba(232,196,106,.07),rgba(255,255,255,.02))}
 #content .sp-activation--sold .sp-activation__icon{margin-top:.06rem}
-#content .sp-activation--sold .sp-activation__price{display:flex;flex-direction:column;align-items:flex-end;gap:.3rem;color:var(--sp-orange);text-transform:none;letter-spacing:.01em}
+#content .sp-activation--sold .sp-activation__price{display:flex;flex-direction:column;align-items:flex-end;gap:0;color:var(--sp-orange);text-transform:none;letter-spacing:.01em}
 #content .sp-activation__amount{font:inherit;color:inherit;line-height:1;letter-spacing:.01em}
-#content .sp-activation__sold{display:inline-flex;align-items:center;justify-content:center;padding:.2rem .42rem .16rem;border:1px solid rgba(232,196,106,.72);border-radius:999px;background:rgba(232,196,106,.16);font-family:var(--fm);font-size:.56rem;font-weight:700;line-height:1;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap;color:var(--sp-gold)}
+/* Padding holds the rotated corners so the stamp stays under the price and inside the row */
+#content .sp-activation__sold-wrap{display:flex;justify-content:flex-end;padding:.95rem .2rem .55rem .35rem;margin-top:.02rem}
+#content .sp-activation__sold{display:inline-flex;align-items:center;justify-content:center;padding:.3rem .4rem .24rem .58rem;border:2px solid var(--sp-gold);border-radius:2px;box-shadow:inset 0 0 0 1px rgba(232,196,106,.8);background:rgba(0,18,39,.62);font-family:var(--fm);font-size:1.12rem;font-weight:700;line-height:1;letter-spacing:.18em;text-transform:uppercase;white-space:nowrap;color:var(--sp-orange);transform:rotate(-11deg)}
 #content .sp-activation__sponsor{display:flex;align-items:center;gap:.4rem;min-width:0;margin-top:.38rem}
 #content .sp-activation__sponsor-label{flex:none;font-family:var(--fm);font-size:.58rem;font-weight:700;line-height:1;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap;color:rgba(244,236,224,.66)}
-#content .sp-activation__sponsor img{display:block;width:auto;height:1.5rem;flex:none;object-fit:contain;object-position:left center}
+#content .sp-activation__sponsor img{display:block;width:auto;height:1.5rem;max-width:100%;min-width:0;flex:0 1 auto;object-fit:contain;object-position:left center}
+/* Narrowest three-column cards: a slightly tighter stamp so the title stays one line and the logo is not clipped */
+@media(min-width:1161px) and (max-width:1239px){
+  #content .sp-activation__sold{font-size:.92rem;letter-spacing:.14em;padding:.24rem .28rem .18rem .46rem}
+  #content .sp-activation__sold-wrap{padding:.78rem .08rem .42rem .1rem}
+}
 @media(max-width:1160px){
-  #content .sp-activation--sold .sp-activation__price{flex-direction:row;align-items:center;gap:.55rem}
-  #content .sp-activation__sponsor img{height:1.7rem}
+  #content .sp-activation__sponsor img{height:1.7rem;max-height:1.7rem}
 }
 @media(max-width:680px){
-  #content .sp-activation--sold .sp-activation__price{margin-top:.2rem}
+  #content .sp-activation--sold .sp-activation__price{align-items:flex-start;margin-top:.28rem}
+  #content .sp-activation__sold-wrap{justify-content:flex-start;padding:1rem .4rem .45rem .2rem}
   #content .sp-activation__sponsor{margin-top:.42rem}
   #content .sp-activation__sponsor img{height:1.45rem}
 }
@@ -1447,7 +1454,7 @@ body{overflow-x:clip}
               <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10l-1 7a4 4 0 0 1-8 0L7 3Z"/><path d="M12 14v7"/><path d="M8 21h8"/></svg>
             </span>
             <span class="sp-activation__body"><strong>VIP Welcome Reception</strong><small>Thursday evening</small><span class="sp-activation__sponsor"><span class="sp-activation__sponsor-label">Sponsored by</span><img src="images/sponsors/bitgo.svg" alt="BitGo" width="2832" height="961" decoding="async"></span></span>
-            <span class="sp-activation__price"><span class="sp-activation__amount">$20,000</span><span class="sp-activation__sold">Sold</span></span>
+            <span class="sp-activation__price"><span class="sp-activation__amount">$20,000</span><span class="sp-activation__sold-wrap"><span class="sp-activation__sold">Sold</span></span></span>
           </div>
           <a class="sp-activation sp-select" href="#inquire" data-interest="Featured Partnership Only" data-item="Bitcoin Fundamentals: $7,500">
             <span class="sp-activation__icon sp-activation__icon--gold">
