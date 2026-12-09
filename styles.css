@@ -6664,3 +6664,17 @@ body.menu-open{overflow:hidden}
 /* ===== v340: place-and-dates line a step bolder ("maybe just a little bolder"), header and phone menu ===== */
 .when--a{font-weight:500}
 .when__fb,.when__date{font-weight:600}
+
+/* ===== v345: hotel room block — the whole card is the booking link ===== */
+/* Stretched CTA: the anchor's ::after covers the card. The visible button is an
+   inner span so its hover filter does not become the ::after containing block
+   (a filter on the anchor would collapse the hit area back to the button). */
+#content .vn2-block{position:relative;isolation:isolate;cursor:pointer}
+#content .vn2-block__cta::after{content:"";position:absolute;inset:0;z-index:1}
+#content .venue .vn2-block .vn2-block__cta{background:transparent;padding:0;border-radius:0;filter:none}
+#content .venue .vn2-block .vn2-block__cta:hover{filter:none}
+#content .vn2-block__cta-face{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;background:var(--accent);color:#fff;border-radius:12px;padding:1.15rem 2.3rem;white-space:nowrap;transition:filter .18s ease}
+#content .vn2-block__cta-face:hover{filter:brightness(1.07)}
+@media (max-width:720px){
+  #content .venue .vn2-block__cta-face{width:100%;padding:.85rem 1.4rem}
+}
