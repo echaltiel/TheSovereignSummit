@@ -6552,7 +6552,9 @@ body.menu-open{overflow:hidden}
 
 /* v331: press page, three routes above the application */
 #content .press-intro{max-width:880px;margin:0 auto 2.4rem}
-#content .press-intro__facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem 1.4rem;margin:0 0 1.4rem;font-family:var(--fm);font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--dk-c72,rgba(244,236,224,.72))}
+#content .press-intro__facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem 1.4rem;margin:0 0 1.15rem;font-family:var(--fm);font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--dk-c72,rgba(244,236,224,.72))}
+#content .press-intro__kit{display:flex;justify-content:center;margin:0 0 1.4rem}
+#content .press-intro__kit .btn{padding:.72rem 1.25rem;font-size:.72rem}
 #content .press-intro__facts span{white-space:nowrap}
 #content .press-intro__facts span + span::before{content:"\25C6";color:var(--accent,#FF6941);font-size:.5rem;margin-right:1.4rem;position:relative;top:-.15em}
 #content .press-routes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
