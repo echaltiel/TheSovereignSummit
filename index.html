@@ -517,6 +517,17 @@
 @media (max-width:600px),(max-width:699.98px) and (min-height:575px){
   .h8__in{--fon:var(--f8-fon,0px);--fup:0px} /* phone: no lift now the row sits on its own above the label (was 5px) */
 }
+/* Dec 18: the headline and the line under it sit centered as one group between the bottom of the menu bar and the top of
+   the buttons. The buttons keep their place: the fixed space above the text (--pad) and the fixed space above the buttons
+   are pooled and split evenly between the two, and the spare height that sat above the buttons is now split by two auto
+   margins, one above the text and one above the buttons. The two auto margins under the buttons keep the other half,
+   so nothing below the buttons moves. */
+@media (max-width:600px),(min-height:575px){
+  .h8__in::before{content:'';margin-top:auto}
+  .h8__in::after{margin-bottom:auto}
+  .h8__title{margin-top:calc((max(0px,calc(var(--g-ctas) - min(calc(var(--g-ctas) - var(--g-faces) + 6px),var(--fon)))) - var(--pad)) / 2)}
+  .h8 .hero__ctas{padding-top:calc((max(0px,calc(var(--g-ctas) - min(calc(var(--g-ctas) - var(--g-faces) + 6px),var(--fon)))) + var(--pad)) / 2)}
+}
 
 /* ---- Short and wide: over 600px wide, 574px tall or less ----
    Phones on their side, squat windows. One compact hero block (text lines
