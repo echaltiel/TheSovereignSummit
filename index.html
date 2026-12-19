@@ -517,16 +517,23 @@
 @media (max-width:600px),(max-width:699.98px) and (min-height:575px){
   .h8__in{--fon:var(--f8-fon,0px);--fup:0px} /* phone: no lift now the row sits on its own above the label (was 5px) */
 }
-/* Dec 18: the headline and the line under it sit centered as one group between the bottom of the menu bar and the top of
-   the buttons. The buttons keep their place: the fixed space above the text (--pad) and the fixed space above the buttons
-   are pooled and split evenly between the two, and the spare height that sat above the buttons is now split by two auto
-   margins, one above the text and one above the buttons. The two auto margins under the buttons keep the other half,
-   so nothing below the buttons moves. */
+/* Dec 18: three equal gaps: menu bar to headline, the line under the headline to the buttons, and the buttons to the
+   speaker row (or, when that row is hidden, to the "On the agenda" label). The speaker row and everything below it keep
+   their place. The three fixed gaps that were there (--pad above the text, the padding above the buttons, and --gf
+   under them) are pooled and split in thirds, and the spare height is split by three auto margins: one above the text,
+   one above the buttons, one under them. Nothing below the speaker row moves, except on windows so cramped the first
+   screen used to spill past the bottom edge: there it now spills a few pixels less. */
 @media (max-width:600px),(min-height:575px){
+  .h8__in{
+    --h8p:max(0px,calc(var(--g-ctas) - min(calc(var(--g-ctas) - var(--g-faces) + 6px),var(--fon))));  /* fixed space above the buttons, as before */
+    --gf:calc(min(var(--g-faces),var(--fon)) + max(0px,max(var(--g-ctas),var(--c-top)) - var(--fon)));  /* fixed space under them: the speaker row's gap, or with the row hidden, down to the agenda label */
+  }
   .h8__in::before{content:'';margin-top:auto}
-  .h8__in::after{margin-bottom:auto}
-  .h8__title{margin-top:calc((max(0px,calc(var(--g-ctas) - min(calc(var(--g-ctas) - var(--g-faces) + 6px),var(--fon)))) - var(--pad)) / 2)}
-  .h8 .hero__ctas{padding-top:calc((max(0px,calc(var(--g-ctas) - min(calc(var(--g-ctas) - var(--g-faces) + 6px),var(--fon)))) + var(--pad)) / 2)}
+  /* measured to what the eye sees: the top of the capitals (.1em inside the headline's box) and the baseline of the
+     line under it (.35em above the bottom of its box), since the buttons and the photos have hard edges */
+  .h8__title{margin-top:calc((var(--h8p) + var(--gf) - 2 * var(--pad)) / 3 - .1em)}
+  .h8__lead{margin-bottom:-.35em}
+  .h8 .hero__ctas{padding-top:calc((var(--pad) + var(--h8p) + var(--gf)) / 3);margin-bottom:calc((var(--pad) + var(--h8p) - 2 * var(--gf)) / 3) !important}
 }
 
 /* ---- Short and wide: over 600px wide, 574px tall or less ----
